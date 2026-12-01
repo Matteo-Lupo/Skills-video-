@@ -626,7 +626,7 @@ def v_np_compare(r, t, d, m):
     g = eout(prog(t, frac(m, 0, .35), frac(m, 0, .55)))
     c = eout(prog(t, frac(m, 0, .65), frac(m, 0, .85)))
     bar(r, 400, 300, 18 * g, 20, AMBER, "REWARD FROM PUBLISHING", 1, w=1150, h=120, vtxt="BIG" if g > .9 else None)
-    bar(r, 400, 580, 2 * c, 20, RED, "LEGAL RISK (50% × cost)", c, w=1150, h=80, vtxt="small" if c > .9 else None)
+    bar(r, 400, 580, 2 * c, 20, RED, "LEGAL RISK", c, w=1150, h=80, vtxt="small" if c > .9 else None)
     if len(m) > 1:
         stamp(r, "PUBLISH ANYWAY", 960, 820, t, M(m, 1) + .2, TEAL, 80, -5)
 
@@ -1178,3 +1178,93 @@ def v_dialogue_m(r, t, d, m):
     a = eback(prog(t, M(m, k), M(m, k) + .35))
     bx = clamp(x0, 420, 1500)
     bubble(r, bx, 250, DLG_KW[min(k, 5)], min(a, 1), 54, tail=(-1 if x0 < bx else 1 if x0 > bx else 0, 1))
+
+
+# ====================================================================== SANS GRAPHIQUE NI CHIFFRES
+def chance_bar(r, t, pos, red_from=.93, a=1.0, y=380, zones=1.0, marker=True, title=True):
+    """Barre « chances que le gouvernement gagne » : de NO CHANCE à ALMOST CERTAIN, sans chiffres."""
+    x0, x1, h = 260, 1660, 64
+    X = lambda p: x0 + (x1 - x0) * p
+    if title:
+        r.text(960, y - 225, "GOVERNMENT'S CHANCE OF WINNING IN COURT", ("black", 42), WHITE, a)
+    r.rect(x0, y - h / 2, x1, y + h / 2, DGREY, a, r=h / 2)
+    if zones > 0:
+        r.rect(x0, y - h / 2, X(red_from), y + h / 2, TEAL, a * zones, r=h / 2)
+        r.rect(X(red_from) - 10, y - h / 2, x1, y + h / 2, RED, a * zones, r=h / 2)
+    for p, s in ((0, "NO CHANCE"), (.5, "EVEN"), (1, "ALMOST CERTAIN")):
+        r.text(X(p), y + 80, s, ("bold", 30), GREY, a, anchor="lm" if p == 0 else "rm" if p == 1 else "mm")
+    if marker:
+        x = X(pos)
+        r.poly([(x - 26, y - h / 2 - 40), (x + 26, y - h / 2 - 40), (x, y - h / 2 - 6)], WHITE, a)
+        court(r, x, y - h / 2 - 105, .17, a, WHITE)
+
+
+def verdict_card(r, word, col, a=1.0, y=720, sub=None):
+    if a <= .01:
+        return
+    w = r.tw(word, ("black", 80)) + 260
+    r.rect(960 - w / 2, y - 85, 960 + w / 2, y + 85, col, .18 * a, outline=col, w=5, oa=a, r=30)
+    newspaper(r, 960 - w / 2 + 30, y - 60, 130, 120, "News", "", a, lines=True, grey=(col == RED))
+    r.text(960 - w / 2 + 200, y - (12 if sub else 0), word, ("black", 80), col, a, anchor="lm")
+    if sub:
+        r.text(960 - w / 2 + 204, y + 50, sub, ("semi", 30), WHITE, a, anchor="lm")
+
+
+@scene("v_sit1_graph")
+def v_sit1_nochart(r, t, d, m):
+    kb(r, t, d, 1.0, 1.03)
+    # 0 : « more careful » (le curseur glisse vers LIKELY)   1 : « almost certain » -> ne publie pas
+    p = lerp(.5, .8, einout(prog(t, .3, 1.6)))
+    if has(m, 1):
+        p = lerp(p, .97, einout(prog(t, M(m, 1), M(m, 1) + 1.2)))
+    chance_bar(r, t, p, a=eout(prog(t, 0, .4)))
+    if p < .93:
+        k = prog(p, .5, .8)
+        verdict_card(r, "PUBLISH" if k < .5 else "MORE CAREFUL", TEAL if k < .5 else AMBER, eout(prog(t, .2, .6)))
+    else:
+        q = eback(prog(t, M(m, 1) + 1.0, M(m, 1) + 1.4))
+        verdict_card(r, "STAY SILENT", RED, min(q, 1), sub="losing is almost certain")
+
+
+@scene("v_sit2_graph")
+def v_sit2_nochart(r, t, d, m):
+    kb(r, t, d, 1.0, 1.03)
+    r.text(960, 110, "A SMALL STORY vs A MODERATE RISK", ("black", 56), WHITE, eout(prog(t, 0, .4)))
+    tilt = lerp(0, .28, eback(prog(t, .6, 1.5)))           # le risque l'emporte
+    balance(r, 960, 290, tilt, "SMALL REWARD", "LAWSUIT RISK", AMBER, RED)
+    # petit gain / risque modéré dans les plateaux
+    lx, ly = 960 - 340 * math.cos(tilt), 290 - 340 * math.sin(tilt)
+    rx, ry = 960 + 340 * math.cos(tilt), 290 + 340 * math.sin(tilt)
+    r.poly(star_pts(lx, ly + 90, 26, 11), AMBER)
+    gavel(r, rx - 40, ry + 110, -.5, .32, AMBER)
+    stamp(r, "STAY SILENT", 960, 840, t, 1.6, RED, 70, -5)
+
+
+@scene("v_range")
+def v_range_nochart(r, t, d, m):
+    end = m[-1][0] + m[-1][1] + .4
+    if t > end:
+        te = t - end
+        kb(r, t, d, 1.0, 1.0)
+        p = eout(prog(te, 0, .6))
+        title_lines(r, te, .1, ["THE PENTAGON PAPERS", "a game theory story"], 960, 230, ("black", 90), WHITE,
+                    cols=[WHITE, AMBER])
+        for who, x in DLG_POS.items():
+            character(r, who, x, 1080 + (1 - p) * 300, .7, T(r), 0, "happy", arms="up")
+        return
+    kb(r, t, d, 1.0, 1.02)
+    if not has(m, 1) or t < M(m, 1):
+        p = eback(prog(t, 0, .4))
+        r.text(960, 400, "WHEN WAS THE REAL STORY", ("black", 80 * max(p, .01)), WHITE)
+        r.text(960, 520, "THE LOGICAL RESULT?", ("black", 80 * max(p, .01)), AMBER)
+        return
+    t1 = t - M(m, 1)
+    z = eout(prog(t1, .2, 1.4))
+    chance_bar(r, t, .5, a=1, y=430, zones=z, marker=False)
+    x0, x1 = 260, 260 + 1400 * .93
+    # accolade sur la zone verte
+    a = eout(prog(t1, 1.0, 1.5))
+    r.line([(x0 + 20, 560), (x0 + 20, 590), (x1 - 20, 590), (x1 - 20, 560)], AMBER, 6, a)
+    r.text((x0 + x1) / 2, 650, "A VERY WIDE RANGE", ("black", 70), AMBER, a)
+    q = eout(prog(t1, 1.6, 2.1))
+    r.text((x0 + x1) / 2, 740, "newspapers publish  +  Nixon sues  =  the real story", ("semi", 38), WHITE, q)
