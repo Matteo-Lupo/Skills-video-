@@ -45,26 +45,21 @@ d.text((PW / 2, 1400), f"{len(items)} shots · {ts(total)} · Célia, Nathan, Ma
        fill=(170, 176, 190), anchor="mm")
 hero = Image.open(os.path.join(OUT, items[-1]["img"])).resize((1400, 788))
 cover.paste(hero, ((PW - 1400) // 2, 1560)); pages.append(cover)
-cw, ch = (PW - 3 * M) // 2, (PH - 3 * M - 140) // 2
-iw = cw; ih = int(iw * 9 / 16)
-for i in range(0, len(items), 4):
+# un plan par page, image en grand
+iw = PW - 2 * M; ih = int(iw * 9 / 16)
+for it in items:
     pg = Image.new("RGB", (PW, PH), (246, 244, 239)); d = ImageDraw.Draw(pg)
-    d.text((M, 70), "The Pentagon Papers — storyboard", font=F("Bold", 54), fill=(30, 30, 36), anchor="lm")
-    d.text((PW - M, 70), f"page {len(pages)}", font=F("Medium", 44), fill=(120, 120, 130), anchor="rm")
-    for j, it in enumerate(items[i:i + 4]):
-        x = M + (j % 2) * (cw + M); y = 140 + M // 2 + (j // 2) * (ch + M // 2)
-        im = Image.open(it["img"]).resize((iw, ih))
-        sh = Image.new("RGB", (iw, ih), (200, 196, 188)); pg.paste(sh, (x + 10, y + 12)); pg.paste(im, (x, y))
-        ty = y + ih + 40
-        d.rounded_rectangle([x, ty - 30, x + 130, ty + 30], radius=30, fill=(244, 185, 66))
-        d.text((x + 65, ty), f"{it['n']:02d}", font=F("Black", 44), fill=(13, 16, 22), anchor="mm")
-        d.text((x + 160, ty), f"{ts(it['t0'])}–{ts(it['t1'])}   ·   {it['who']}", font=F("Bold", 42),
-               fill=(30, 30, 36), anchor="lm")
-        txt = textwrap.wrap(it["text"], 86)
-        if len(txt) > 3:
-            txt = txt[:3]; txt[-1] = txt[-1][:-1] + "…"
-        for k, l in enumerate(txt):
-            d.text((x, ty + 60 + k * 46), l, font=F("Regular", 34), fill=(70, 70, 80), anchor="lm")
+    y = 70
+    im = Image.open(it["img"]).resize((iw, ih), Image.LANCZOS)
+    pg.paste(Image.new("RGB", (iw, ih), (200, 196, 188)), (M + 12, y + 14)); pg.paste(im, (M, y))
+    ty = y + ih + 80
+    d.rounded_rectangle([M, ty - 45, M + 190, ty + 45], radius=45, fill=(244, 185, 66))
+    d.text((M + 95, ty), f"{it['n']:02d}", font=F("Black", 66), fill=(13, 16, 22), anchor="mm")
+    d.text((M + 230, ty), f"{ts(it['t0'])}–{ts(it['t1'])}   ·   {it['who']}", font=F("Bold", 64),
+           fill=(30, 30, 36), anchor="lm")
+    d.text((PW - M, ty), f"{it['n']} / {len(items)}", font=F("Medium", 48), fill=(120, 120, 130), anchor="rm")
+    for k, l in enumerate(textwrap.wrap(it["text"], 120)[:3]):
+        d.text((M, ty + 100 + k * 64), l, font=F("Regular", 50), fill=(60, 60, 70), anchor="lm")
     pages.append(pg)
 pdf = os.path.join(HERE, "storyboard_pentagon_papers.pdf")
 pages[0].save(pdf, save_all=True, append_images=pages[1:], resolution=300)
