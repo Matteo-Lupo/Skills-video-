@@ -159,13 +159,13 @@ def character(r, who, x, y, sc=1.0, t=0.0, talk=0.0, mood="neutral", a=1.0, arms
 
 
 def name_tag(r, who, x, y, a=1.0, sc=1.0, anchor="l"):
+    """Badge avec le prénom seul."""
     c = CHARS[who]
-    w = max(r.tw(c["name"], ("black", 46 * sc)), r.tw(c["role"], ("semi", 26 * sc))) + 60 * sc
+    w = r.tw(c["name"], ("black", 50 * sc)) + 70 * sc
     x0 = x if anchor == "l" else x - w / 2
-    r.rect(x0, y, x0 + w, y + 110 * sc, INK, .9 * a, r=12 * sc)
-    r.rect(x0, y, x0 + 12 * sc, y + 110 * sc, c["acc"] if who != "nathan" else BLUE, a)
-    r.text(x0 + 34 * sc, y + 38 * sc, c["name"], ("black", 46 * sc), WHITE, a, anchor="lm")
-    r.text(x0 + 34 * sc, y + 82 * sc, c["role"], ("semi", 26 * sc), GREY, a, anchor="lm")
+    r.rect(x0, y, x0 + w, y + 84 * sc, INK, .9 * a, r=12 * sc)
+    r.rect(x0, y, x0 + 12 * sc, y + 84 * sc, c["acc"] if who != "nathan" else BLUE, a)
+    r.text(x0 + 36 * sc, y + 43 * sc, c["name"], ("black", 50 * sc), WHITE, a, anchor="lm")
 
 
 def bubble(r, x, y, txt, a=1.0, size=48, tail=(-1, 1), col=WHITE, tcol=INK, f="black"):

@@ -459,7 +459,7 @@ def write_wav(path, a):
 
 
 def main():
-    tl, scenes, total, _ = build2.build_timeline(315)
+    tl, scenes, total, _ = build2.build_timeline(310)
     os.makedirs(WORK, exist_ok=True)
     mus = music(total, plan_sections(scenes, total, tl))
     sfx = sfx_track(total, scenes)

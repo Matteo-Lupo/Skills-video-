@@ -15,7 +15,7 @@ NAMES = {"celia": "Célia", "nathan": "Nathan", "matteo": "Matteo", "noah": "Noa
 def ts(x): return f"{int(x // 60)}:{int(x % 60):02d}"
 
 
-tl, scenes, total, wps = build2.build_timeline(315)
+tl, scenes, total, wps = build2.build_timeline(310)
 build2.draw_subs = lambda im, T: None          # images sans sous-titres (le texte est en légende)
 build2.init_worker(dict(tl=tl, scenes=scenes, total=total))
 items = []
@@ -30,11 +30,6 @@ for k, s in enumerate(scenes, 1):
     lines = [tl[i] for i in s["lines"]]
     who = " / ".join(dict.fromkeys(NAMES[l["who"]] for l in lines))
     items.append(dict(img=p, n=k, t0=s["start"], t1=s["end"], who=who, text=" ".join(l["text"] for l in lines)))
-# carton de fin en plan bonus
-im = build2.render_frame(int((total - .5) * build2.FPS))
-p = os.path.join(OUT, f"plan_{len(scenes) + 1:02d}.jpg"); im.save(p, quality=88)
-items.append(dict(img=p, n=len(scenes) + 1, t0=total - 3.5, t1=total, who="—", text="End card"))
-
 # ---- PDF : A4 paysage, 4 plans par page
 PW, PH, M = 3508, 2480, 120
 pages = []
@@ -43,7 +38,7 @@ d.text((PW / 2, 900), "THE PENTAGON PAPERS", font=F("Black", 210), fill=(243, 23
 d.text((PW / 2, 1120), "a game theory story — storyboard", font=F("Bold", 110), fill=(244, 185, 66), anchor="mm")
 d.text((PW / 2, 1400), f"{len(items)} shots · {ts(total)} · Célia, Nathan, Matteo, Noah", font=F("Medium", 70),
        fill=(170, 176, 190), anchor="mm")
-hero = Image.open(os.path.join(OUT, items[-1]["img"])).resize((1400, 788))
+hero = Image.open(os.path.join(OUT, items[0]["img"])).resize((1400, 788))
 cover.paste(hero, ((PW - 1400) // 2, 1560)); pages.append(cover)
 # un plan par page, image en grand
 iw = PW - 2 * M; ih = int(iw * 9 / 16)

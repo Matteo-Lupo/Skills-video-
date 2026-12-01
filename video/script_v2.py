@@ -88,10 +88,8 @@ LINES = [
     L("celia", "So, a big story is worth taking risks for, but a smaller story may not be.", "v_big_small",
       pause=0.3),
     L("noah", "Third: What if lawsuits become more expensive?", "v_sit3"),
-    L("noah", "If lawsuits become very expensive for newspapers, they may decide to stay silent.", "v_costs"),
-    L("noah", "But what if lawsuits also become very expensive for the government?", None),
-    L("noah", "Then the President may decide that suing is not worth it.", "v_not_worth"),
-    L("noah", "And without this threat, newspapers can publish more freely.", "v_freely", pause=0.5),
+    L("noah", "If lawsuits become very expensive for newspapers, they may decide to stay silent.", "v_costs",
+      pause=0.5),
 
     # ---------------- CONCLUSION — dialogue
     L("celia", "So, why did the newspapers publish?", "v_dialogue"),
@@ -105,8 +103,8 @@ LINES = [
     L("noah", "So, our main lesson is simple: newspapers did not publish only because they were brave.",
       "v_lesson"),
     L("noah", "It was also a rational decision.", None),
-    L("noah", "So, when was the real story the logical result?", "v_range"),
+    L("noah", "So, when was the real story the logical result?", None),
     L("noah", "Whenever the government had a reasonable chance of winning: a very wide range.", None, pause=3.5),
 ]
 
-CHAPTER_START = [0, 18, 44, 60]
+CHAPTER_START = [0, 18, 44, 57]

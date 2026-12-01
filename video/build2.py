@@ -164,7 +164,7 @@ def render_range(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", nargs="*", type=float)
-    ap.add_argument("--target", type=float, default=315.0)
+    ap.add_argument("--target", type=float, default=310.0)
     ap.add_argument("--out", default=os.path.join(HERE, "pentagon_papers_v2.mp4"))
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     args = ap.parse_args()
