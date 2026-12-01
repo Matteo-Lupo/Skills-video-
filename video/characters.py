@@ -8,12 +8,12 @@ SKIN_D = (214, 170, 132)
 
 CHARS = {
     # hair: style, couleur ; top : couleur du haut ; role : sous-titre du badge
-    "celia": dict(name="CÉLIA", hair="long", hc=(92, 58, 36), top=TEAL, acc=(20, 120, 110), role="explains the game"),
-    "nathan": dict(name="NATHAN", hair="short", hc=(40, 30, 26), top=(236, 236, 240), acc=BLUE, tie=BLUE,
+    "celia": dict(name="CÉLIA", hair="long", hc=(22, 20, 22), top=TEAL, acc=(20, 120, 110), glasses=True, role="explains the game"),
+    "nathan": dict(name="NATHAN", hair="buzzcurly", hc=(40, 30, 26), top=(236, 236, 240), acc=BLUE, tie=BLUE,
                    role="editor, The New York Times"),
-    "matteo": dict(name="MATTEO", hair="wavy", hc=(110, 72, 40), top=AMBER, acc=(190, 130, 30), glasses=True,
+    "matteo": dict(name="MATTEO", hair="fringe", hc=(120, 82, 48), hl=(176, 132, 82), top=AMBER, acc=(190, 130, 30),
                    role="narrator"),
-    "noah": dict(name="NOAH", hair="curly", hc=(28, 24, 22), top=(150, 105, 225), acc=(110, 70, 190),
+    "noah": dict(name="NOAH", hair="short", hc=(82, 52, 32), glasses=True, top=(150, 105, 225), acc=(110, 70, 190),
                  role="editor, The Washington Post"),
 }
 
@@ -81,6 +81,31 @@ def character(r, who, x, y, sc=1.0, t=0.0, talk=0.0, mood="neutral", a=1.0, arms
             r.circle(hx - 80 * sc + i * 32 * sc, hy - 72 * sc - (10 * sc if i % 2 else 0), 38 * sc, hc, a)
         r.d.chord([(hx - 104 * sc) * S, (hy - 100 * sc) * S, (hx + 104 * sc) * S, (hy + 20 * sc) * S],
                   180, 360, fill=R.C(hc, a))
+    elif st == "buzzcurly":
+        # cheveux très courts et bouclés : calotte fine + petites boucles serrées
+        r.d.chord([(hx - 102 * sc) * S, (hy - 104 * sc) * S, (hx + 102 * sc) * S, (hy + 10 * sc) * S],
+                  180, 360, fill=R.C(hc, a))
+        for row, (rr, n) in enumerate(((88, 14), (72, 12), (54, 9), (34, 6), (14, 3))):
+            for i in range(n):
+                ang = math.pi + (i + .5 + .5 * (row % 2)) * math.pi / (n + .5)
+                if hy - 14 * sc + rr * sc * math.sin(ang) > hy - 52 * sc:
+                    continue  # pas de boucles sur le front
+                r.circle(hx + rr * sc * math.cos(ang), hy - 14 * sc + rr * sc * math.sin(ang),
+                         7 * sc, (64, 50, 42), a)
+                r.circle(hx + rr * sc * math.cos(ang) - 2 * sc, hy - 16 * sc + rr * sc * math.sin(ang),
+                         3 * sc, (86, 70, 60), a)
+    elif st == "fringe":
+        # brun avec reflets clairs, mèche qui tombe un peu sur le front
+        hl = c.get("hl", hc)
+        r.d.chord([(hx - 108 * sc) * S, (hy - 116 * sc) * S, (hx + 108 * sc) * S, (hy + 40 * sc) * S],
+                  180, 360, fill=R.C(hc, a))
+        r.rect(hx - 108 * sc, hy - 40 * sc, hx - 86 * sc, hy + 20 * sc, hc, a, r=10 * sc)
+        r.rect(hx + 86 * sc, hy - 40 * sc, hx + 108 * sc, hy + 20 * sc, hc, a, r=10 * sc)
+        r.poly([(hx - 96 * sc, hy - 40 * sc), (hx + 96 * sc, hy - 50 * sc), (hx + 70 * sc, hy - 18 * sc),
+                (hx + 30 * sc, hy - 32 * sc), (hx - 10 * sc, hy - 14 * sc), (hx - 50 * sc, hy - 30 * sc),
+                (hx - 88 * sc, hy - 12 * sc)], hc, a)
+        for dx, w in ((-50, 7), (-10, 6), (35, 7), (65, 5)):
+            r.line([(hx + dx * sc, hy - 98 * sc), (hx + (dx + 18) * sc, hy - 40 * sc)], hl, w * sc, a)
     elif st == "curly":
         for i in range(8):
             ang = math.pi + i * math.pi / 7
