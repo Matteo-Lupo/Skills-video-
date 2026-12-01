@@ -6,6 +6,7 @@ from multiprocessing import Pool
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gfx import *
+from PIL import ImageDraw
 from characters import character
 import scenes2 as SC
 from script_v2 import LINES
@@ -14,14 +15,14 @@ from build import camera, post   # caméra virtuelle + vignette/grain
 FPS = 25
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.environ.get("WORK", os.path.join(HERE, "build"))
-GAP, BREATH, MIN_DUR = 0.30, 0.25, 1.2
+GAP, BREATH, MIN_DUR = 0.25, 0.25, 1.2
 
 
 # temps de lecture : durée minimale d'un plan (s) + petite pause en fin de plan
-MIN_SCENE, READ_HOLD = 3.6, 0.45
-MIN_SCENE_BY = {"v_three": 5.0, "v_sit1": 4.5, "v_sit2": 4.5, "v_sit3": 4.5, "v_q1": 4.5, "v_q2": 4.5,
-                "v_dilemma": 6.0, "v_both_sides": 5.0, "v_wait": 2.8, "v_but_then": 3.0, "v_title": 3.0,
-                "v_press_won": 3.5, "v_lesson": 5.0, "v_real_story": 3.8, "v_sit1_lesson": 4.8}
+MIN_SCENE, READ_HOLD = 3.2, 0.3
+MIN_SCENE_BY = {"v_sit1": 4.5, "v_sit2": 4.5, "v_sit3": 4.5, "v_questions": 7.5, "v_dilemma": 8.0,
+                "v_both_sides": 5.0, "v_wait": 2.8, "v_but_then": 3.0, "v_press_won": 3.5, "v_lesson": 5.0,
+                "v_sit1_lesson": 4.8, "v_always": 6.0}
 
 
 def estimate(wps):
@@ -64,10 +65,56 @@ def build_timeline(target):
 G = {}
 
 
+def sub_chunks(tl, maxc=44):
+    out = []
+    for ln in tl:
+        words, chunks, cur = ln["text"].split(), [], []
+        for w in words:
+            if cur and len(" ".join(cur + [w])) > maxc:
+                chunks.append(cur); cur = []
+            cur.append(w)
+        if cur:
+            chunks.append(cur)
+        # dernier morceau trop court : on rééquilibre
+        if len(chunks) > 1 and len(chunks[-1]) <= 2 and len(" ".join(chunks[-2] + chunks[-1])) <= 50:
+            last = chunks.pop()
+            chunks[-1] += last
+        wts = [max(18, len(" ".join(c))) for c in chunks]
+        t = ln["start"]
+        for c, wt in zip(chunks, wts):
+            d = ln["dur"] * wt / sum(wts)
+            out.append(dict(start=t, end=t + d, text=" ".join(c)))
+            t += d
+        out[-1]["end"] = ln["start"] + ln["dur"] + .25
+    for a, b in zip(out, out[1:]):      # on garde le sous-titre affiché jusqu'au suivant (si proche)
+        if b["start"] - a["end"] < 1.0:
+            a["end"] = b["start"]
+    return out
+
+
+def draw_subs(im, T):
+    i = bisect.bisect_right(G["cstarts"], T) - 1
+    if i < 0:
+        return
+    c = G["chunks"][i]
+    if T > c["end"]:
+        return
+    d = ImageDraw.Draw(im, "RGBA")
+    f = font("bold", 20)          # 40 px
+    w = f.getlength(c["text"])
+    a = min(1, (T - c["start"]) / .08)
+    y = 1018
+    d.rounded_rectangle([960 - w / 2 - 26, y - 34, 960 + w / 2 + 26, y + 34], radius=14,
+                        fill=(0, 0, 0, int(175 * a)))
+    d.text((960, y), c["text"], font=f, fill=(243, 239, 230, int(255 * a)), anchor="mm")
+
+
 def init_worker(data):
     G.update(data)
     G["sstarts"] = [s["start"] for s in G["scenes"]]
     G["lstarts"] = [l["start"] for l in G["tl"]]
+    G["chunks"] = sub_chunks(G["tl"])
+    G["cstarts"] = [c["start"] for c in G["chunks"]]
 
 
 def render_frame(fi):
@@ -98,7 +145,9 @@ def render_frame(fi):
     if k > 0 and t < 0.12:
         r.cam["flash"] = max(r.cam["flash"], 0.2 * (1 - t / 0.12))
     r.cam["_f"] = fi
-    return post(camera(r.im, r.cam), r.cam)
+    im = post(camera(r.im, r.cam), r.cam)
+    draw_subs(im, T)
+    return im
 
 
 def render_range(args):
@@ -115,7 +164,7 @@ def render_range(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", nargs="*", type=float)
-    ap.add_argument("--target", type=float, default=310.0)
+    ap.add_argument("--target", type=float, default=315.0)
     ap.add_argument("--out", default=os.path.join(HERE, "pentagon_papers_v2.mp4"))
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
     args = ap.parse_args()

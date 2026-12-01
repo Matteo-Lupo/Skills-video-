@@ -936,3 +936,245 @@ def v_range(r, t, d, m):
         r.text(960, 520, "THE LOGICAL RESULT?", ("black", 80 * max(p, .01)), AMBER)
         return
     graph(r, t, 20, 1, None, zones=1, thr=1, rng=eout(prog(t, frac(m, 1, .5), frac(m, 1, .8))))
+
+
+# ====================================================================== PLANS FUSIONNÉS (moins de coupes)
+def has(m, i):
+    return len(m) > i
+
+
+@scene("v_nathan_intro", "desk", nochar=True)
+def v_nathan_intro_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.05, 900, 520)
+    r.rect(0, 0, 1920, 700, (46, 34, 26), .6)
+    r.rect(1080, 120, 1660, 600, (90, 62, 40), 1, r=10)
+    newspaper(r, 1110, 150, 520, 420, "The New York Times", "", 1)
+    r.rect(0, 760, 1920, 1080, (40, 27, 18), 1)
+    r.rect(0, 752, 1920, 768, (90, 62, 40), 1)
+    # « MARCH 1971 » tapé lettre par lettre
+    s = "MARCH 1971"
+    n = int(prog(t, 0.0, 0.7) * len(s) + 0.999)
+    r.text(120, 150, s[:n], ("black", 130), WHITE, anchor="lm")
+    w = r.tw(s, ("black", 130))
+    r.rect(120, 225, 120 + w * eout(prog(t, .8, 1.4)), 235, RED)
+    p = eout(prog(t, 0, .6))
+    character(r, "nathan", 620, 830 + (1 - p) * 300, 1.1, T(r), talk(r, "nathan"))
+    if has(m, 1):
+        name_tag(r, "nathan", 140, 860, eout(prog(t, M(m, 1), M(m, 1) + .5)))
+        chip(r, 1370, 680, "YOU = THE EDITOR", AMBER, eout(prog(t, frac(m, 1, .2), frac(m, 1, .4))), 38)
+
+
+@scene("v_dilemma")
+def v_dilemma_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.03)
+    hl = 1 if t < M(m, 1) else (2 if not has(m, 2) or t < M(m, 2) else 3)
+    for side, (x, title, col, sub) in enumerate(((500, "PUBLISH", TEAL, "The public has the right to know"),
+                                                 (1380, "THE RISK", RED, "Lawsuit · money · stopped"))):
+        ta = 0 if side == 0 else M(m, 1)
+        q = eback(prog(t, ta, ta + .5))
+        if q <= .01:
+            continue
+        dim = 1 if (hl == side + 1 or hl == 3) else .4
+        w, h = 760 * q, 560 * q
+        r.rect(x - w / 2, 480 - h / 2, x + w / 2, 480 + h / 2, col, .16 * dim, outline=col, w=5, oa=dim, r=30)
+        r.text(x, 330, "ON ONE HAND" if side == 0 else "ON THE OTHER HAND", ("bold", 30), GREY, dim * q)
+        r.text(x, 410, title, ("black", 100 * max(q, .01)), WHITE, dim)
+        r.text(x, 650, sub, ("semi", 36 * max(q, .01)), col, dim)
+        if side == 0:
+            r.circle(x - 20, 530, 50 * q, None, dim, outline=WHITE, w=12)
+            r.line([(x + 15, 565), (x + 70, 620)], WHITE, 16, dim * q)
+        else:
+            gavel(r, x - 160, 600, lerp(-2.0, -.6, eout(prog(t, ta + .4, ta + .8))), .5, AMBER, dim)
+            coins(r, x + 40, 590, 3, dim, .6)
+            p2 = eback(prog(t, frac(m, 1, .6), frac(m, 1, .75)))
+            r.poly([(x + 230 + 50 * p2 * math.cos(math.pi / 8 + k * math.pi / 4),
+                     540 + 50 * p2 * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(8)], RED, dim)
+            r.text(x + 230, 540, "STOP", ("black", 26 * max(p2, .01)), WHITE, dim)
+    if hl == 3:
+        p = eback(prog(t, M(m, 2), M(m, 2) + .4))
+        r.rect(560, 830, 1360, 930, WHITE, .95 * min(p, 1), r=50)
+        r.text(960, 880, "SO… WHAT DO YOU DO?", ("black", 60 * max(p, .01)), INK)
+
+
+@scene("v_furious", "red", nochar=True)
+def v_furious_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.05)
+    k = max(0, 1 - t / .5)
+    r.cam["sx"] += math.sin(t * 80) * 12 * k
+    character(r, "matteo", 360, 1000, .95, T(r), talk(r, "matteo"), "surprised")
+    name_tag(r, "matteo", 120, 120, eout(prog(t, .3, .7)))
+    pres(r, 1300, 600, 2.0, 1, angry=True, t=t)
+    p = eback(prog(t, .1, .5))
+    r.text(1300, 900, "FURIOUS!", ("black", 120 * max(p, .01)), WHITE)
+    if has(m, 1):
+        q = eback(prog(t, M(m, 1), M(m, 1) + .4))
+        if q > .01:
+            bubble(r, 1300, 170, "STOP THE NEWSPAPERS!", min(q, 1), 56)
+            chip(r, 1300, 280, "PRESIDENT RICHARD NIXON", WHITE, eout(prog(t, M(m, 1) + .3, M(m, 1) + .7)), 28)
+
+
+@scene("v_post")
+def v_post_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.04)
+    newspaper(r, 140, 200, 600, 500, "The New York Times", "", 1, grey=True)
+    stamp(r, "STOPPED", 440, 460, t, -1, RED, 66, -14)
+    p = eout(prog(t, .2, .8))
+    newspaper(r, 1120, 200 + (1 - p) * 600, 640, 520, "The Washington Post", "", p)
+    second = has(m, 1) and t >= M(m, 1)
+    sw = eout(prog(t, M(m, 1), M(m, 1) + .4)) if has(m, 1) else 0
+    a = eout(prog(t, frac(m, 0, .4), frac(m, 0, .6))) * (1 - sw)
+    doc_sheet(r, 850, 340, 170, 220, a=a, title="TOP SECRET")
+    r.arrow(1030, 450, 1110, 450, AMBER, 8, a, p=a)
+    r.text(935, 610, "SAME DOCS", ("black", 36), AMBER, a)
+    if second:
+        r.ellipse(830, 390, 1040, 500, WHITE, sw)
+        r.circle(880 + 10 * math.sin(t * 2), 445, 38, INK, sw)
+        r.arrow(820, 445, 760, 445, AMBER, 8, sw, p=sw)
+        r.text(440, 790, "IT KNOWS WHAT HAPPENED", ("black", 40), WHITE, sw)
+    stamp(r, "PUBLISHES TOO", 1440, 800, t, frac(m, 0, .7), TEAL, 56, -6)
+
+
+def qrow(r, t, ta, y, n, l1, l2, col):
+    p = eback(prog(t, ta, ta + .45))
+    if p <= .01:
+        return
+    r.circle(300, y, 110 * p, col, 1)
+    r.text(300, y, f"?{n}", ("black", 100 * max(p, .01)), INK)
+    title_lines(r, t, ta + .15, [l1, l2], 470, y - 45, ("black", 64), WHITE, gap=1.3, anchor="lm", cols=[WHITE, col])
+
+
+@scene("v_questions")
+def v_questions(r, t, d, m):
+    kb(r, t, d, 1.0, 1.03)
+    qrow(r, t, 0, 300, 1, "Why would newspapers publish", "if they could face a lawsuit?", AMBER)
+    if has(m, 1):
+        qrow(r, t, M(m, 1), 640, 2, "Why would the President sue", "if he could lose in court?", RED)
+
+
+@scene("v_chess")
+def v_chess_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.03, 820, 520)
+    N, cs, x0, y0 = 6, 100, 200, 220
+    for i in range(N):
+        for j in range(N):
+            r.rect(x0 + i * cs, y0 + j * cs, x0 + (i + 1) * cs, y0 + (j + 1) * cs,
+                   (232, 222, 200) if (i + j) % 2 == 0 else (120, 90, 60), 1)
+    moves = [((1, 4), (1, 2)), ((4, 1), (4, 3)), ((2, 5), (3, 3)), ((3, 0), (2, 2)), ((0, 5), (0, 3)),
+             ((5, 1), (5, 2))]
+    order = ["b1", "r1", "b2", "r2", "b3", "r3"]
+    pieces = {"b1": [1, 4], "r1": [4, 1], "b2": [2, 5], "r2": [3, 0], "b3": [0, 5], "r3": [5, 1]}
+    step = d / 7
+    turn = 0
+    for k, (a, b) in enumerate(moves):
+        p = einout(prog(t, (k + .5) * step, (k + .5) * step + .6))
+        pieces[order[k]] = [lerp(a[0], b[0], p), lerp(a[1], b[1], p)]
+        if t >= (k + .5) * step:
+            turn = k
+    for key, (i, j) in pieces.items():
+        cx, cy = x0 + (i + .5) * cs, y0 + (j + .5) * cs
+        col = BLUE if key[0] == "b" else RED
+        r.circle(cx, cy - 18, 20, col)
+        r.poly([(cx - 16, cy - 2), (cx + 16, cy - 2), (cx + 30, cy + 32), (cx - 30, cy + 32)], col)
+    title_lines(r, t, 0, ["A SEQUENTIAL", "GAME"], 1290, 230, ("black", 84), AMBER, gap=1.05)
+    sec = has(m, 1)
+    a = eout(prog(t, M(m, 1), M(m, 1) + .5)) if sec else 0
+    r.text(1290, 470, "ONE AFTER ANOTHER", ("black", 52), WHITE, a)
+    col = BLUE if turn % 2 == 0 else RED
+    r.rect(1090, 540, 1490, 630, col, .9 * a, r=45)
+    r.text(1290, 585, "NEWSPAPER'S TURN" if turn % 2 == 0 else "PRESIDENT'S TURN", ("black", 36), WHITE, a)
+    if sec:
+        q = eout(prog(t, frac(m, 1, .6), frac(m, 1, .8)))
+        r.text(1290, 700, "…knowing what the other", ("semi", 38), AMBER, q)
+        r.text(1290, 748, "has already played", ("semi", 38), AMBER, q)
+
+
+@scene("v_compare_np")
+def v_compare_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.03)
+    sec = has(m, 1) and t >= M(m, 1)
+    sw = eout(prog(t, M(m, 1), M(m, 1) + .4)) if has(m, 1) else 0
+    title = "THE PRESIDENT COMPARES TOO" if sec else "EACH NEWSPAPER COMPARES"
+    r.text(960, 110, title, ("black", 60), WHITE, eout(prog(t, 0, .4)) if not sec else sw)
+    tilt = math.sin(t * 2.2) * .12
+    if sec:
+        balance(r, 960, 300, tilt, "BENEFITS", "COSTS", TEAL, RED, a=sw)
+        pres(r, 240, 520, 1.1, sw)
+    else:
+        balance(r, 960, 300, tilt, "REWARD", "LAWSUIT COST", TEAL, RED)
+        newspaper(r, 120, 380, 260, 220, "Newspaper", "", 1)
+
+
+@scene("v_solve_tree")
+def v_solve_tree(r, t, d, m):
+    kb(r, t, d, 1.0, 1.02)
+    back = eout(prog(t, M(m, 1) + .2, M(m, 2) - .2)) if has(m, 2) else (eout(prog(t, M(m, 1), d)) if has(m, 1) else 0)
+    th = eout(prog(t, frac(m, 2, .3), frac(m, 2, .45))) if has(m, 2) else 0
+    tree(r, t, 4, back, think=th)
+    p = eback(prog(t, 0, .4)) * (1 - eout(prog(t, M(m, 1), M(m, 1) + .3)) if has(m, 1) else 1)
+    if p > .01:
+        r.rect(560, 790, 1360, 920, WHITE, .95 * min(p, 1), r=24)
+        r.text(960, 855, "SOLVING THE GAME · step by step", ("black", 48 * max(p, .01)), INK)
+    if has(m, 2) and t >= M(m, 2):
+        q = eback(prog(t, M(m, 2), M(m, 2) + .4))
+        r.rect(560, 800, 1360, 930, AMBER, .95 * min(q, 1), r=24)
+        r.text(960, 865, "BACKWARD INDUCTION", ("black", 64 * max(q, .01)), INK)
+
+
+@scene("v_equilibrium")
+def v_equilibrium_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.03)
+    tree(r, t, 4, eq=eout(prog(t, .3, 1.2)))
+    real = has(m, 1) and t >= M(m, 1)
+    q = eout(prog(t, frac(m, 0, .3), frac(m, 0, .5))) * (1 - (eout(prog(t, M(m, 1), M(m, 1) + .3)) if has(m, 1) else 0))
+    r.text(960, 870, "BOTH PUBLISH  ·  BOTH ARE SUED", ("black", 60), WHITE, q)
+    if real:
+        p = eback(prog(t, M(m, 1), M(m, 1) + .4))
+        r.rect(460, 800, 1460, 940, TEAL, .95 * min(p, 1), r=30)
+        checkmark(r, 560, 870, 70, WHITE, min(p, 1), prog(t, M(m, 1), M(m, 1) + .5))
+        r.text(1010, 870, "JUST LIKE THE REAL STORY!", ("black", 56 * max(p, .01)), WHITE)
+
+
+@scene("v_always")
+def v_always_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.04)
+    mv = eout(prog(t, M(m, 1), M(m, 1) + .5)) if has(m, 1) else 0
+    p = eback(prog(t, 0, .4))
+    y1, s1 = lerp(400, 110, mv), lerp(200, 70, mv)
+    r.text(960, y1, "ALWAYS THE SAME?" if mv > .5 else "ALWAYS", ("black", s1 * max(p, .01)), WHITE if mv <= .5 else AMBER)
+    if mv <= .5:
+        r.text(960, 600, "THE SAME?", ("black", 160 * max(p, .01)), AMBER, 1 - mv * 2)
+    if has(m, 1):
+        for i, (n, nm, col) in enumerate(SITS):
+            q = eback(prog(t, M(m, 1) + .3 + i * .25, M(m, 1) + .7 + i * .25))
+            if q <= .02:
+                continue
+            x = 420 + i * 540
+            r.rect(x - 230 * q, 260, x + 230 * q, 730, col, .15, outline=col, w=4, r=30)
+            r.text(x, 430, n, ("black", 200 * q), col)
+            r.text(x, 630, nm, ("black", 36 * q), WHITE)
+
+
+# dialogue : sans les prénoms en bas (place pour les sous-titres)
+_old_dialogue = SCENES["v_dialogue"][0]
+
+
+@scene("v_dialogue", nochar=True)
+def v_dialogue_m(r, t, d, m):
+    kb(r, t, d, 1.0, 1.02, 960, 540)
+    k = max(i for i in range(len(m)) if t >= M(m, i) or i == 0)
+    speakers = ["celia", "nathan", "matteo", "noah", "nathan", "celia"]
+    cur = speakers[min(k, len(speakers) - 1)]
+    x0 = DLG_POS[cur]
+    r.d.ellipse([(x0 - 240) * S, 860 * S, (x0 + 240) * S, 930 * S], fill=R.C(AMBER, .2))
+    for who, x in DLG_POS.items():
+        on = who == cur
+        idx = list(DLG_POS).index(who)
+        p = eout(prog(t, .1 * idx, .5 + .1 * idx))
+        character(r, who, x, 900 + (1 - p) * 300, .74 if on else .66, T(r), talk(r, who),
+                  "neutral" if on else ("think" if k in (0, 3, 5) else "neutral"),
+                  look=(-.6 if x > x0 else .6) if not on else 0)
+        r.rect(x - 70, 905, x + 70, 945, AMBER if on else DGREY, p * (1 if on else .8), r=20)
+        r.text(x, 925, CHARS[who]["name"], ("black", 24), INK if on else WHITE, p)
+    a = eback(prog(t, M(m, k), M(m, k) + .35))
+    bx = clamp(x0, 420, 1500)
+    bubble(r, bx, 250, DLG_KW[min(k, 5)], min(a, 1), 54, tail=(-1 if x0 < bx else 1 if x0 > bx else 0, 1))

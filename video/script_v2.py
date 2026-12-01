@@ -10,8 +10,8 @@ CHAPTERS = ["Introduction", "The game", "Results", "Conclusion"]
 
 LINES = [
     # ---------------- INTRODUCTION — Nathan, éditeur du NYT
-    L("nathan", "March 1971.", "v_title", pause=0.6),
-    L("nathan", "Imagine you are the editor of The New York Times.", "v_nathan_intro"),
+    L("nathan", "March 1971.", "v_nathan_intro", pause=0.6),
+    L("nathan", "Imagine you are the editor of The New York Times.", None),
     L("nathan", "One of your journalists brings you 7,000 secret pages about the Vietnam War.", "v_pages"),
     L("nathan", "These documents reveal that the American government has not always told the truth about the war.",
       "v_truth"),
@@ -19,15 +19,15 @@ LINES = [
     L("nathan", "On one hand, the public has the right to know the truth.", "v_dilemma"),
     L("nathan", "But on the other hand, the government could sue you. You could lose money or even be stopped "
                 "from publishing.", None),
-    L("nathan", "So, what do you do?", "v_what", pause=0.4),
+    L("nathan", "So, what do you do?", None, pause=0.4),
     L("nathan", "Let's publish!", "v_lets_publish_nyt", pause=0.6, mood="happy"),
     # ---------------- Matteo, narrateur
     L("matteo", "The government is furious!", "v_furious"),
-    L("matteo", "President Richard Nixon wants to stop the newspapers.", "v_nixon"),
+    L("matteo", "President Richard Nixon wants to stop the newspapers.", None),
     L("matteo", "He takes The New York Times to court to prevent further publication.", "v_court_nyt"),
     L("matteo", "But then, something interesting happens.", "v_but_then", pause=0.3),
     L("matteo", "The Washington Post decides to publish the documents too!", "v_post"),
-    L("matteo", "And it knows exactly what happened to The New York Times.", "v_post_knows"),
+    L("matteo", "And it knows exactly what happened to The New York Times.", None),
     L("matteo", "Still, it takes the risk.", "v_risk", pause=0.4),
     # ---------------- Noah, éditeur du WP
     L("noah", "Why should we stay silent?", "v_noah_intro"),
@@ -35,12 +35,12 @@ LINES = [
 
     # ---------------- CORPS — Célia
     L("celia", "But wait!", "v_wait", pause=0.3),
-    L("celia", "Why would newspapers publish if they know they could face a lawsuit?", "v_q1"),
-    L("celia", "And why would the President sue them if he could lose in court?", "v_q2"),
+    L("celia", "Why would newspapers publish if they know they could face a lawsuit?", "v_questions"),
+    L("celia", "And why would the President sue them if he could lose in court?", None),
     L("celia", "Both sides have something to gain and something to lose.", "v_both_sides"),
-    L("celia", "To understand their decisions, we created a sequential game.", "v_seq_game"),
+    L("celia", "To understand their decisions, we created a sequential game.", "v_chess"),
     L("celia", "In this game, each player makes a decision, one after another, like a chess game, knowing that "
-               "the opponent has played before.", "v_chess"),
+               "the opponent has played before.", None),
     L("celia", "Our question is simple.", "v_question", pause=0.2),
     L("celia", "How certain must Nixon and the two newspapers be that they win in court so that the story goes "
                "as it really is, the newspapers publishing and Nixon suing them?", None),
@@ -53,17 +53,17 @@ LINES = [
     L("celia", "Each newspaper compares the reward from publishing with the possible cost of a lawsuit.",
       "v_compare_np"),
     L("celia", "The President also compares the benefits and costs of taking the newspapers to court.",
-      "v_compare_pres"),
+      None),
     L("celia", "Note that there are two courts: one for the Times, and the Supreme Court for the Post.",
       "v_two_courts"),
     L("celia", "In 1971, nobody could predict the judges, so let's assume that the government has a 50% chance "
                "of winning each case.", "v_fifty"),
     # ---------------- Matteo — résolution
-    L("matteo", "Now, let's solve the game step by step.", "v_solve"),
+    L("matteo", "Now, let's solve the game step by step.", "v_solve_tree"),
     L("matteo", "We start from the end: the President's last decision, then the Post's, and we go back to the "
-                "first move.", "v_backward"),
+                "first move.", None),
     L("matteo", "This is called backward induction: each player anticipates its chances of winning in court and "
-                "what the others will do next.", "v_bi_title"),
+                "what the others will do next.", None),
     L("matteo", "The President has a lot to gain if he wins.", "v_pres_gain"),
     L("matteo", "So, even with an equal chance of winning or losing, he decides to take both newspapers to "
                 "court.", "v_sue_both"),
@@ -71,11 +71,11 @@ LINES = [
                 "relatively small.", "v_np_compare"),
     L("matteo", "So, they publish it anyway.", None, pause=0.3),
     L("matteo", "The final result? Both newspapers publish, and government sues both of them.", "v_equilibrium"),
-    L("matteo", "Just like in the real story!", "v_real_story", pause=0.5, mood="happy"),
+    L("matteo", "Just like in the real story!", None, pause=0.5, mood="happy"),
 
     # ---------------- RÉSULTATS — Nathan, Célia, Noah
     L("nathan", "But is this result always the same?", "v_always", pause=0.3),
-    L("nathan", "We tested three different situations.", "v_three"),
+    L("nathan", "We tested three different situations.", None),
     L("nathan", "First: What if government has a much better chance of winning?", "v_sit1"),
     L("nathan", "The newspapers become more careful.", "v_sit1_graph"),
     L("nathan", "If they think losing the case is almost certain, they may decide not to publish.", None),

@@ -1,0 +1,512 @@
+1
+00:00:00,400 --> 00:00:02,449
+March 1971.
+
+2
+00:00:02,449 --> 00:00:06,447
+Imagine you are the editor of The New York Times.
+
+3
+00:00:06,447 --> 00:00:08,798
+One of your journalists brings you 7,000
+
+4
+00:00:08,798 --> 00:00:11,405
+secret pages about the Vietnam War.
+
+5
+00:00:11,405 --> 00:00:13,595
+These documents reveal that the American
+
+6
+00:00:13,595 --> 00:00:15,785
+government has not always told the truth
+
+7
+00:00:15,785 --> 00:00:17,321
+about the war.
+
+8
+00:00:17,321 --> 00:00:19,977
+You have a big decision to make. Should you
+
+9
+00:00:19,977 --> 00:00:21,939
+publish them?
+
+10
+00:00:21,939 --> 00:00:24,758
+On one hand, the public has the right to
+
+11
+00:00:24,758 --> 00:00:26,276
+know the truth.
+
+12
+00:00:26,276 --> 00:00:28,947
+But on the other hand, the government could
+
+13
+00:00:28,947 --> 00:00:31,431
+sue you. You could lose money or even be
+
+14
+00:00:31,431 --> 00:00:33,172
+stopped from publishing.
+
+15
+00:00:33,172 --> 00:00:35,971
+So, what do you do?
+
+16
+00:00:35,971 --> 00:00:37,421
+Let's publish!
+
+17
+00:00:39,171 --> 00:00:40,950
+The government is furious!
+
+18
+00:00:40,950 --> 00:00:42,901
+President Richard Nixon wants to stop the
+
+19
+00:00:42,901 --> 00:00:44,308
+newspapers.
+
+20
+00:00:44,308 --> 00:00:46,687
+He takes The New York Times to court to
+
+21
+00:00:46,687 --> 00:00:48,946
+prevent further publication.
+
+22
+00:00:48,946 --> 00:00:51,946
+But then, something interesting happens.
+
+23
+00:00:51,946 --> 00:00:54,135
+The Washington Post decides to publish the
+
+24
+00:00:54,135 --> 00:00:55,324
+documents too!
+
+25
+00:00:55,324 --> 00:00:57,942
+And it knows exactly what happened to The
+
+26
+00:00:57,942 --> 00:00:59,641
+New York Times.
+
+27
+00:00:59,641 --> 00:01:01,740
+Still, it takes the risk.
+
+28
+00:01:02,841 --> 00:01:04,940
+Why should we stay silent?
+
+29
+00:01:04,940 --> 00:01:07,160
+The public deserves to know the truth. Let's
+
+30
+00:01:07,160 --> 00:01:09,218
+publish!
+
+31
+00:01:09,218 --> 00:01:10,668
+But wait!
+
+32
+00:01:12,018 --> 00:01:14,519
+Why would newspapers publish if they know
+
+33
+00:01:14,519 --> 00:01:16,356
+they could face a lawsuit?
+
+34
+00:01:16,356 --> 00:01:19,341
+And why would the President sue them if he
+
+35
+00:01:19,341 --> 00:01:21,313
+could lose in court?
+
+36
+00:01:21,313 --> 00:01:23,632
+Both sides have something to gain and
+
+37
+00:01:23,632 --> 00:01:25,011
+something to lose.
+
+38
+00:01:26,313 --> 00:01:28,518
+To understand their decisions, we created a
+
+39
+00:01:28,518 --> 00:01:29,691
+sequential game.
+
+40
+00:01:29,691 --> 00:01:32,217
+In this game, each player makes a decision,
+
+41
+00:01:32,217 --> 00:01:34,391
+one after another, like a chess game,
+
+42
+00:01:34,391 --> 00:01:37,526
+knowing that the opponent has played before.
+
+43
+00:01:37,526 --> 00:01:39,505
+Our question is simple.
+
+44
+00:01:39,505 --> 00:01:41,651
+How certain must Nixon and the two
+
+45
+00:01:41,651 --> 00:01:44,427
+newspapers be that they win in court so that
+
+46
+00:01:44,427 --> 00:01:46,636
+the story goes as it really is, the
+
+47
+00:01:46,636 --> 00:01:49,899
+newspapers publishing and Nixon suing them?
+
+48
+00:01:49,899 --> 00:01:51,998
+Let's see how it works!
+
+49
+00:01:53,099 --> 00:01:55,783
+First, The New York Times decides whether to
+
+50
+00:01:55,783 --> 00:01:57,436
+publish or stay silent.
+
+51
+00:01:57,436 --> 00:01:59,822
+If it publishes, the President decides
+
+52
+00:01:59,822 --> 00:02:01,454
+whether to sue or not.
+
+53
+00:02:01,454 --> 00:02:03,256
+Then, The Washington Post makes its
+
+54
+00:02:03,256 --> 00:02:05,522
+decision. It also chooses between publishing
+
+55
+00:02:05,522 --> 00:02:06,751
+and staying silent.
+
+56
+00:02:06,751 --> 00:02:09,147
+If the Post publishes, the government can
+
+57
+00:02:09,147 --> 00:02:10,748
+sue it too.
+
+58
+00:02:10,748 --> 00:02:12,892
+Each newspaper compares the reward from
+
+59
+00:02:12,892 --> 00:02:15,725
+publishing with the possible cost of a lawsuit.
+
+60
+00:02:15,725 --> 00:02:18,201
+The President also compares the benefits and
+
+61
+00:02:18,201 --> 00:02:21,002
+costs of taking the newspapers to court.
+
+62
+00:02:21,002 --> 00:02:23,879
+Note that there are two courts: one for the
+
+63
+00:02:23,879 --> 00:02:27,239
+Times, and the Supreme Court for the Post.
+
+64
+00:02:27,239 --> 00:02:29,927
+In 1971, nobody could predict the judges, so
+
+65
+00:02:29,927 --> 00:02:32,493
+let's assume that the government has a 50%
+
+66
+00:02:32,493 --> 00:02:34,754
+chance of winning each case.
+
+67
+00:02:34,754 --> 00:02:37,812
+Now, let's solve the game step by step.
+
+68
+00:02:37,812 --> 00:02:40,534
+We start from the end: the President's last
+
+69
+00:02:40,534 --> 00:02:43,319
+decision, then the Post's, and we go back to
+
+70
+00:02:43,319 --> 00:02:44,708
+the first move.
+
+71
+00:02:44,708 --> 00:02:46,935
+This is called backward induction: each
+
+72
+00:02:46,935 --> 00:02:49,447
+player anticipates its chances of winning in
+
+73
+00:02:49,447 --> 00:02:52,224
+court and what the others will do next.
+
+74
+00:02:52,224 --> 00:02:56,221
+The President has a lot to gain if he wins.
+
+75
+00:02:56,221 --> 00:02:58,729
+So, even with an equal chance of winning or
+
+76
+00:02:58,729 --> 00:03:01,178
+losing, he decides to take both newspapers
+
+77
+00:03:01,178 --> 00:03:02,778
+to court.
+
+78
+00:03:02,778 --> 00:03:04,708
+Knowing this, the newspapers compare:
+
+79
+00:03:04,708 --> 00:03:06,847
+publishing brings a big reward, while the
+
+80
+00:03:06,847 --> 00:03:08,714
+legal risk is relatively small.
+
+81
+00:03:08,714 --> 00:03:11,413
+So, they publish it anyway.
+
+82
+00:03:11,413 --> 00:03:13,702
+The final result? Both newspapers publish,
+
+83
+00:03:13,702 --> 00:03:15,750
+and government sues both of them.
+
+84
+00:03:15,750 --> 00:03:18,969
+Just like in the real story!
+
+85
+00:03:18,969 --> 00:03:22,007
+But is this result always the same?
+
+86
+00:03:22,007 --> 00:03:24,969
+We tested three different situations.
+
+87
+00:03:24,969 --> 00:03:27,625
+First: What if government has a much better
+
+88
+00:03:27,625 --> 00:03:29,469
+chance of winning?
+
+89
+00:03:29,469 --> 00:03:31,568
+The newspapers become more careful.
+
+90
+00:03:31,568 --> 00:03:34,059
+If they think losing the case is almost
+
+91
+00:03:34,059 --> 00:03:37,165
+certain, they may decide not to publish.
+
+92
+00:03:37,165 --> 00:03:39,511
+This shows that newspapers are willing to
+
+93
+00:03:39,511 --> 00:03:42,422
+take risks, but not unlimited risks.
+
+94
+00:03:42,422 --> 00:03:45,480
+Second: What if the story is less important?
+
+95
+00:03:46,922 --> 00:03:48,811
+Imagine that publishing brings a much
+
+96
+00:03:48,811 --> 00:03:49,980
+smaller reward.
+
+97
+00:03:49,980 --> 00:03:52,427
+Now, the risk of a lawsuit becomes much more
+
+98
+00:03:52,427 --> 00:03:53,978
+important.
+
+99
+00:03:53,978 --> 00:03:56,250
+Even a moderate legal risk could stop the
+
+100
+00:03:56,250 --> 00:03:58,296
+newspapers from publishing.
+
+101
+00:03:58,296 --> 00:04:01,383
+So, a big story is worth taking risks for,
+
+102
+00:04:01,383 --> 00:04:04,512
+but a smaller story may not be.
+
+103
+00:04:04,512 --> 00:04:07,251
+Third: What if lawsuits become more expensive?
+
+104
+00:04:09,012 --> 00:04:11,050
+If lawsuits become very expensive for
+
+105
+00:04:11,050 --> 00:04:13,669
+newspapers, they may decide to stay silent.
+
+106
+00:04:13,669 --> 00:04:15,781
+But what if lawsuits also become very
+
+107
+00:04:15,781 --> 00:04:17,987
+expensive for the government?
+
+108
+00:04:17,987 --> 00:04:20,643
+Then the President may decide that suing is
+
+109
+00:04:20,643 --> 00:04:22,305
+not worth it.
+
+110
+00:04:22,305 --> 00:04:24,372
+And without this threat, newspapers can
+
+111
+00:04:24,372 --> 00:04:26,483
+publish more freely.
+
+112
+00:04:26,483 --> 00:04:28,901
+So, why did the newspapers publish?
+
+113
+00:04:28,901 --> 00:04:31,960
+Because the story was too important to ignore.
+
+114
+00:04:31,960 --> 00:04:34,086
+And because the possible rewards were
+
+115
+00:04:34,086 --> 00:04:35,657
+greater than the risks.
+
+116
+00:04:35,657 --> 00:04:37,756
+Why did the government sue?
+
+117
+00:04:37,756 --> 00:04:40,609
+Because Nixon still had something to gain,
+
+118
+00:04:40,609 --> 00:04:43,373
+even if he was not sure he would win.
+
+119
+00:04:43,373 --> 00:04:46,392
+And what happened in real life?
+
+120
+00:04:46,392 --> 00:04:49,202
+On June 30, 1971, the Supreme Court ruled in
+
+121
+00:04:49,202 --> 00:04:51,349
+favour of the newspapers.
+
+122
+00:04:51,349 --> 00:04:52,808
+The press won!
+
+123
+00:04:54,849 --> 00:04:57,255
+So, our main lesson is simple: newspapers
+
+124
+00:04:57,255 --> 00:05:00,146
+did not publish only because they were brave.
+
+125
+00:05:00,146 --> 00:05:02,864
+It was also a rational decision.
+
+126
+00:05:02,864 --> 00:05:06,242
+So, when was the real story the logical result?
+
+127
+00:05:06,242 --> 00:05:08,532
+Whenever the government had a reasonable
+
+128
+00:05:08,532 --> 00:05:10,899
+chance of winning: a very wide range.
+

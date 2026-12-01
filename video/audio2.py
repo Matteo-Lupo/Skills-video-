@@ -391,6 +391,33 @@ CUES = {
 }
 
 
+def _h(m, i): return len(m) > i
+
+
+CUES.update({
+    "v_nathan_intro": lambda d, m: [(i * .07, "tick", .8) for i in range(10)] + [(.8, "boom", 1)]
+    + ([(M(m, 1), "pop", .8), (frac(m, 1, .2), "pop_hi", .8)] if _h(m, 1) else []),
+    "v_dilemma": lambda d, m: [(0, "pop", .8)]
+    + ([(M(m, 1), "hit", .8), (M(m, 1) + .8, "gavel", .9), (frac(m, 1, .6), "pop_hi", .8)] if _h(m, 1) else [])
+    + ([(M(m, 2), "hit", .9), (M(m, 2) + .05, "pop", .6)] if _h(m, 2) else []),
+    "v_furious": lambda d, m: [(0, "boom", 1), (.3, "pop", .5)] + ([(M(m, 1), "pop", .9)] if _h(m, 1) else []),
+    "v_post": lambda d, m: [(.2, "whoosh", .6), (frac(m, 0, .4), "pop", .7), (frac(m, 0, .7), "stamp", 1)]
+    + ([(M(m, 1), "pop_lo", .8)] if _h(m, 1) else []),
+    "v_questions": lambda d, m: [(0, "pop", .8)] + ([(M(m, 1), "pop_lo", .8)] if _h(m, 1) else []),
+    "v_chess": lambda d, m: [(.1, "hit", .7)] + [((k + .5) * d / 7 + .55, "tick", 1.0) for k in range(6)]
+    + [((k + .5) * d / 7 + .6, "pop_lo", .4) for k in range(6)],
+    "v_compare_np": lambda d, m: [(0, "whoosh", .5)] + ([(M(m, 1), "whoosh_big", .6), (M(m, 1) + .1, "pop", .6)]
+                                                       if _h(m, 1) else []),
+    "v_solve_tree": lambda d, m: [(0, "boom", .8)] + ([(M(m, 1) + .2, "rev", .7)] if _h(m, 1) else [])
+    + ([(M(m, 2), "hit", .9), (frac(m, 2, .3), "pop", .6), (frac(m, 2, .35), "pop", .6),
+        (frac(m, 2, .4), "pop_hi", .6)] if _h(m, 2) else []),
+    "v_equilibrium": lambda d, m: [(1.2, "success", .7)] + ([(M(m, 1), "boom", .9), (M(m, 1) + .1, "success", .8),
+                                                              (M(m, 1) + .2, "sparkle", .6)] if _h(m, 1) else []),
+    "v_always": lambda d, m: [(0, "hit", .9), (.1, "pop", .5)]
+    + ([(M(m, 1) + .3 + i * .25, "pop", .8) for i in range(3)] if _h(m, 1) else []),
+})
+
+
 def sfx_track(total, scenes):
     N = int(total * SR) + SR
     buf = np.zeros((N, 2), np.float32)
@@ -412,14 +439,15 @@ def sfx_track(total, scenes):
     return buf
 
 
-def plan_sections(scenes, total):
+def plan_sections(scenes, total, tl=None):
     st = {s["name"]: s["start"] for s in scenes}
+    t3 = next(l["start"] for l in tl if l["text"].startswith("We tested")) - .3
     q = lambda x: round(x / BEAT) * BEAT
     seq = [(0, "tense", 0), (st["v_pages"], "tense", 1), (st["v_lets_publish_nyt"], "tense", 2),
            (st["v_but_then"], "tense", -1), (st["v_but_then"] + 2 * BEAT, "tense", 2),
-           (st["v_wait"], "light", -1), (st["v_q1"], "light", 1), (st["v_see_how"], "light", 2),
-           (st["v_solve"], "build", 2), (st["v_equilibrium"], "build", 3), (st["v_always"], "light", -1),
-           (st["v_three"], "light", 2), (st["v_dialogue"], "warm", 1), (st["v_press_won"], "warm", 3)]
+           (st["v_wait"], "light", -1), (st["v_questions"], "light", 1), (st["v_see_how"], "light", 2),
+           (st["v_solve_tree"], "build", 2), (st["v_equilibrium"], "build", 3), (st["v_always"], "light", -1),
+           (t3, "light", 2), (st["v_dialogue"], "warm", 1), (st["v_press_won"], "warm", 3)]
     return [(q(t), mood, e) if i else (0.0, mood, e) for i, (t, mood, e) in enumerate(seq)]
 
 
@@ -431,9 +459,9 @@ def write_wav(path, a):
 
 
 def main():
-    tl, scenes, total, _ = build2.build_timeline(310)
+    tl, scenes, total, _ = build2.build_timeline(315)
     os.makedirs(WORK, exist_ok=True)
-    mus = music(total, plan_sections(scenes, total))
+    mus = music(total, plan_sections(scenes, total, tl))
     sfx = sfx_track(total, scenes)
     n = int(total * SR)
     mus, sfx = mus[:n], sfx[:n]
