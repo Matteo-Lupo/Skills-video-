@@ -17,12 +17,28 @@ WORK = os.environ.get("WORK", os.path.join(HERE, "build"))
 GAP, BREATH, MIN_DUR = 0.30, 0.25, 1.2
 
 
+# temps de lecture : durée minimale d'un plan (s) + petite pause en fin de plan
+MIN_SCENE, READ_HOLD = 3.6, 0.45
+MIN_SCENE_BY = {"v_three": 5.0, "v_sit1": 4.5, "v_sit2": 4.5, "v_sit3": 4.5, "v_q1": 4.5, "v_q2": 4.5,
+                "v_dilemma": 6.0, "v_both_sides": 5.0, "v_wait": 2.8, "v_but_then": 3.0, "v_title": 3.0,
+                "v_press_won": 3.5, "v_lesson": 5.0, "v_real_story": 3.8, "v_sit1_lesson": 4.8}
+
+
 def estimate(wps):
     t, tl = 0.4, []
-    for ln in LINES:
+    sc_name, sc_start = None, 0.0
+    for i, ln in enumerate(LINES):
+        if ln["scene"]:
+            sc_name, sc_start = ln["scene"], (t if i else 0.0)
         dur = max(MIN_DUR, len(ln["text"].split()) / wps + BREATH)
         tl.append(dict(start=t, dur=dur, **ln))
         t += dur + GAP + ln["pause"]
+        last_of_scene = i + 1 == len(LINES) or LINES[i + 1]["scene"]
+        if last_of_scene:
+            t += READ_HOLD
+            need = MIN_SCENE_BY.get(sc_name, MIN_SCENE)
+            if t - sc_start < need:
+                t = sc_start + need
     return tl, t + 0.3
 
 

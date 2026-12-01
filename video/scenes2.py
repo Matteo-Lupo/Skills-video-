@@ -24,7 +24,7 @@ def M(m, i):
 
 def frac(m, i, f):
     i = min(i, len(m) - 1)
-    return m[i][0] + m[i][1] * f
+    return m[i][0] + m[i][1] * f * 0.7   # textes affichés plus tôt -> plus de temps pour les lire
 
 
 def kb(r, t, d, z0=1.0, z1=1.06, cx=960, cy=540):
