@@ -45,18 +45,18 @@ LINES = [
     L("celia", "How certain must Nixon and the two newspapers be that they win in court so that the story goes "
                "as it really is, the newspapers publishing and Nixon suing them?", None),
     L("celia", "Let's see how it works!", "v_see_how", pause=0.3, mood="happy"),
-    L("celia", "First, The New York Times decides whether to publish or stay silent.", "v_tree"),
-    L("celia", "If it publishes, the President decides whether to sue or not.", None),
-    L("celia", "Then, The Washington Post makes its decision. It also chooses between publishing and staying "
+    L("noah", "First, The New York Times decides whether to publish or stay silent.", "v_tree"),
+    L("noah", "If it publishes, the President decides whether to sue or not.", None),
+    L("noah", "Then, The Washington Post makes its decision. It also chooses between publishing and staying "
                "silent.", None),
-    L("celia", "If the Post publishes, the government can sue it too.", None),
-    L("celia", "Each newspaper compares the reward from publishing with the possible cost of a lawsuit.",
+    L("noah", "If the Post publishes, the government can sue it too.", None),
+    L("noah", "Each newspaper compares the reward from publishing with the possible cost of a lawsuit.",
       "v_compare_np"),
-    L("celia", "The President also compares the benefits and costs of taking the newspapers to court.",
+    L("noah", "The President also compares the benefits and costs of taking the newspapers to court.",
       None),
-    L("celia", "Note that there are two courts: one for the Times, and the Supreme Court for the Post.",
+    L("noah", "Note that there are two courts: one for the Times, and the Supreme Court for the Post.",
       "v_two_courts"),
-    L("celia", "In 1971, nobody could predict the judges, so let's assume that the government has a 50% chance "
+    L("noah", "In 1971, nobody could predict the judges, so let's assume that the government has a 50% chance "
                "of winning each case.", "v_fifty"),
     # ---------------- Matteo — résolution
     L("matteo", "Now, let's solve the game step by step.", "v_solve_tree"),

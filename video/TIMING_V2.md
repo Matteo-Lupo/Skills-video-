@@ -31,14 +31,14 @@ Durée 5:10.0 · débit visé ≈ 181 mots/min
 | 1:39.7 | 1:41.3 | Celia | v_question | Our question is simple. |
 | 1:41.8 | 1:51.9 | Celia | ↳ | How certain must Nixon and the two newspapers be that they win in court so that the story goes as it really is, the newspapers publishing and Nixon suing them? |
 | 1:52.5 | 1:54.4 | Celia | v_see_how | Let's see how it works! |
-| 1:55.7 | 1:59.9 | Celia | v_tree | First, The New York Times decides whether to publish or stay silent. |
-| 2:00.2 | 2:04.0 | Celia | ↳ | If it publishes, the President decides whether to sue or not. |
-| 2:04.3 | 2:09.5 | Celia | ↳ | Then, The Washington Post makes its decision. It also chooses between publishing and staying silent. |
-| 2:09.8 | 2:13.3 | Celia | ↳ | If the Post publishes, the government can sue it too. |
-| 2:13.9 | 2:18.7 | Celia | v_compare_np | Each newspaper compares the reward from publishing with the possible cost of a lawsuit. |
-| 2:19.0 | 2:23.9 | Celia | ↳ | The President also compares the benefits and costs of taking the newspapers to court. |
-| 2:24.4 | 2:30.3 | Celia | v_two_courts | Note that there are two courts: one for the Times, and the Supreme Court for the Post. |
-| 2:30.9 | 2:38.0 | Celia | v_fifty | In 1971, nobody could predict the judges, so let's assume that the government has a 50% chance of winning each case. |
+| 1:55.7 | 1:59.9 | Noah | v_tree | First, The New York Times decides whether to publish or stay silent. |
+| 2:00.2 | 2:04.0 | Noah | ↳ | If it publishes, the President decides whether to sue or not. |
+| 2:04.3 | 2:09.5 | Noah | ↳ | Then, The Washington Post makes its decision. It also chooses between publishing and staying silent. |
+| 2:09.8 | 2:13.3 | Noah | ↳ | If the Post publishes, the government can sue it too. |
+| 2:13.9 | 2:18.7 | Noah | v_compare_np | Each newspaper compares the reward from publishing with the possible cost of a lawsuit. |
+| 2:19.0 | 2:23.9 | Noah | ↳ | The President also compares the benefits and costs of taking the newspapers to court. |
+| 2:24.4 | 2:30.3 | Noah | v_two_courts | Note that there are two courts: one for the Times, and the Supreme Court for the Post. |
+| 2:30.9 | 2:38.0 | Noah | v_fifty | In 1971, nobody could predict the judges, so let's assume that the government has a 50% chance of winning each case. |
 | 2:38.6 | 2:41.5 | Matteo | v_solve_tree | Now, let's solve the game step by step. |
 | 2:41.7 | 2:48.6 | Matteo | ↳ | We start from the end: the President's last decision, then the Post's, and we go back to the first move. |
 | 2:48.9 | 2:56.1 | Matteo | ↳ | This is called backward induction: each player anticipates its chances of winning in court and what the others will do next. |
