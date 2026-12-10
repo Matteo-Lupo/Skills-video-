@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pentagon Papers – Groupe 5 (version française)</title>
+<style>
+  @page { size: A4; margin: 21mm 25mm 22mm 25mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 12pt; line-height: 1.333; color: #000; margin: 0; }
+  p { margin: 0 0 8pt; text-align: justify; hyphens: auto; }
+  .pb { break-before: page; }
+  /* ---------- couverture ---------- */
+  .cover-head { display: grid; grid-template-columns: 44mm 1fr; gap: 0 8mm; align-items: start; margin-top: 4mm; }
+  .cover-head img { width: 44mm; margin-top: 2mm; }
+  .cover-head .t { font-family: Carlito, Calibri, sans-serif; text-align: center; font-weight: bold; font-size: 20pt; line-height: 1.45; }
+  .cover-head .meta { font-family: Carlito, Calibri, sans-serif; font-size: 11pt; margin-top: 8mm; }
+  .cover-head .meta b { font-size: 13pt; display: block; margin-bottom: 4mm; }
+  .cover-head .meta i { display: block; margin-bottom: 3mm; }
+  .cover-rule { border-top: 1.5pt solid #000; margin: 6mm 0 0; }
+  .cover-title { text-align: center; font-weight: bold; font-size: 40pt; margin-top: 52mm; }
+  .members { text-align: center; margin-top: 45mm; font-size: 12pt; line-height: 2.05; }
+  .members .h { font-size: 18pt; }
+  /* ---------- table des matières ---------- */
+  .toc h2 { font-family: "Carlito Light", Carlito, Calibri, sans-serif; font-weight: normal; color: #2f5496; font-size: 16pt; margin: 6mm 0 6mm; }
+  .toc .row { display: flex; align-items: baseline; margin: 0 0 9pt; font-size: 12pt; }
+  .toc .num { width: 9mm; flex: none; }
+  .toc .sub { padding-left: 4mm; }
+  .toc .sub .num { width: 12mm; }
+  .toc .lbl { flex: none; }
+  .toc .dots { flex: 1; border-bottom: 1.2pt dotted #000; margin: 0 1mm 3pt; }
+  .toc .pg { font-family: Carlito, Calibri, sans-serif; flex: none; }
+  /* ---------- titres ---------- */
+  h1 { font-weight: normal; font-size: 16pt; margin: 14pt 0 12pt 6mm; break-after: avoid; }
+  h1 .n { display: inline-block; width: 7mm; }
+  h3 { font-weight: normal; font-size: 14pt; margin: 6pt 0 12pt 18mm; break-after: avoid; }
+  h3 .n { display: inline-block; width: 22mm; }
+  /* ---------- listes ---------- */
+  ol.steps { margin: 0 0 10pt 0; padding-left: 12mm; }
+  ol.steps li { margin: 0; text-align: justify; }
+  ul.dash { list-style: none; margin: 0 0 10pt; padding-left: 8mm; }
+  ul.dash li { position: relative; margin-bottom: 4pt; text-align: justify; padding-left: 8mm; }
+  ul.dash li::before { content: "-"; position: absolute; left: -8mm + 0; left: 0; }
+  ul.dot { margin: 0 0 10pt; padding-left: 13mm; }
+  ul.dot li { margin-bottom: 1pt; text-align: justify; }
+  ul.dot ul { list-style: circle; padding-left: 7mm; }
+  ol.app { padding-left: 6mm; margin: 0 0 6pt; }
+  ol.app > li { margin: 6pt 0 6pt; }
+  /* ---------- équations ---------- */
+  .eq { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 4pt 0 12pt; }
+  .eq math { grid-column: 2; font-size: 13pt; }
+  .eq .no { grid-column: 3; justify-self: end; }
+  .gr { font-style: italic; }
+  /* ---------- figure / tableaux ---------- */
+  .fig { width: 100%; margin: 4pt 0 18pt; }
+  table { border-collapse: collapse; margin: 4pt 0 10pt; font-size: 12pt; break-inside: avoid; }
+  th, td { border: 0.8pt solid #000; padding: 1pt 7pt; text-align: center; }
+  th { font-weight: bold; }
+  td:first-child, th:first-child { white-space: nowrap; }
+  table:not([style]) td, table:not([style]) th { white-space: nowrap; }
+  .cap { margin: 0 0 6pt; text-align: left; }
+  .keep { break-inside: avoid; }
+  a { color: #0563c1; overflow-wrap: anywhere; }
+  .ref p { text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 : COUVERTURE ======================= -->
+<section class="cover">
+  <div class="cover-head">
+    <img src="logo_unamur_emcp.png" alt="Université de Namur – Faculté EMCP">
+    <div>
+      <div class="t">Projet : stratégies et décisions<br>économiques</div>
+      <div class="meta">
+        <b>ECGEB366</b>
+        <i>Année académique 2026-2027</i>
+        <i>Professeurs titulaires : Q. Richard, E. Toulemonde</i>
+        <i>Assistants : A. de Thibault, G. Ferroni</i>
+      </div>
+    </div>
+  </div>
+  <div class="cover-rule"></div>
+  <div class="cover-title">Pentagon Papers</div>
+  <div class="members">
+    <div class="h">Membres du groupe 5</div>
+    Degeimbre Célia<br>Fadeur Nathan<br>Jallet Noah<br>Lupo Matteo
+  </div>
+</section>
+
+<!-- ======================= PAGE 2 : TABLE DES MATIÈRES ======================= -->
+<section class="toc pb">
+  <h2>Table des matières</h2>
+  <div class="row"><span class="num">1.</span><span class="lbl">Introduction</span><span class="dots"></span><span class="pg" data-toc="s1">3</span></div>
+  <div class="row"><span class="num">2.</span><span class="lbl">Les joueurs et l'ordre des coups</span><span class="dots"></span><span class="pg" data-toc="s2">3</span></div>
+  <div class="row"><span class="num">3.</span><span class="lbl">Les issues possibles</span><span class="dots"></span><span class="pg" data-toc="s3">4</span></div>
+  <div class="row"><span class="num">4.</span><span class="lbl">L'impact des frais de justice et des probabilités</span><span class="dots"></span><span class="pg" data-toc="s4">5</span></div>
+  <div class="row"><span class="num">5.</span><span class="lbl">Quand les documents ne sont-ils pas publiés ?</span><span class="dots"></span><span class="pg" data-toc="s5">6</span></div>
+  <div class="row"><span class="num">6.</span><span class="lbl">Les équilibres du jeu (ENPS)</span><span class="dots"></span><span class="pg" data-toc="s6">7</span></div>
+  <div class="row"><span class="num">7.</span><span class="lbl">Conclusion</span><span class="dots"></span><span class="pg" data-toc="s7">9</span></div>
+  <div class="row"><span class="num">8.</span><span class="lbl">Références</span><span class="dots"></span><span class="pg" data-toc="s8">10</span></div>
+  <div class="row"><span class="num">9.</span><span class="lbl">Annexes</span><span class="dots"></span><span class="pg" data-toc="s9">11</span></div>
+  <div class="row sub"><span class="num">9.1.</span><span class="lbl">Annexe A : Arbre du jeu</span><span class="dots"></span><span class="pg" data-toc="a">11</span></div>
+  <div class="row sub"><span class="num">9.2.</span><span class="lbl">Annexe B : Valeurs des gains et probabilités</span><span class="dots"></span><span class="pg" data-toc="b">11</span></div>
+  <div class="row sub"><span class="num">9.3.</span><span class="lbl">Annexe C : Calcul des gains espérés</span><span class="dots"></span><span class="pg" data-toc="c">12</span></div>
+  <div class="row sub"><span class="num">9.4.</span><span class="lbl">Annexe D : Calcul des seuils (induction à rebours)</span><span class="dots"></span><span class="pg" data-toc="d">12</span></div>
+  <div class="row sub"><span class="num">9.5.</span><span class="lbl">Annexe E : Cas de non-publication</span><span class="dots"></span><span class="pg" data-toc="e">14</span></div>
+  <div class="row sub"><span class="num">9.6.</span><span class="lbl">Annexe F : Calcul détaillé de l'ENPS</span><span class="dots"></span><span class="pg" data-toc="f">15</span></div>
+</section>
+
+<!-- ======================= 1. INTRODUCTION ======================= -->
+<section class="pb">
+<h1 id="s1"><span class="n">1.</span>Introduction</h1>
+<p>Le 13 juin 1971, le New York Times publie des extraits d'une étude secrète du Pentagone sur la guerre du Vietnam : les « Pentagon Papers ». Ces documents montrent que plusieurs administrations américaines ont menti au public sur l'implication du pays dans la guerre (National Archives and Records Administration, 2011). Le gouvernement de Richard Nixon réagit immédiatement et saisit la justice pour arrêter la publication. Quelques jours plus tard, le Washington Post obtient à son tour les documents. Il doit décider s'il les publie, en sachant que son concurrent est déjà poursuivi.</p>
+<p>Ce travail part de deux questions. Pourquoi les journaux publient-ils des documents classifiés alors qu'ils savent que le gouvernement peut les poursuivre ? Et pourquoi le gouvernement les poursuit-il, alors qu'il pourrait perdre et payer des frais de justice pour rien ?</p>
+<p>Pour y répondre, nous représentons l'affaire comme un jeu séquentiel à information parfaite entre trois joueurs : le NYT, le WP et l'administration Nixon. Les tribunaux agissent comme un joueur « hasard » qui tranche en faveur du gouvernement avec les probabilités <span class="gr">α</span> (contre le NYT) et <span class="gr">β</span> (contre le WP). Chaque joueur décide l'un après l'autre et anticipe la réaction des joueurs suivants. Nous résolvons donc le jeu par induction à rebours pour trouver l'équilibre de Nash parfait en sous-jeux (ENPS).</p>
+<p>La section 2 présente les joueurs et l'ordre des coups. La section 3 décrit les sept issues possibles. La section 4 montre comment les frais de justice et les chances de gagner un procès influencent les décisions de chaque joueur. La section 5 identifie les conditions dans lesquelles les documents restent secrets. La section 6 calcule l'ENPS et le compare à ce qui s'est passé en 1971.</p>
+<p>Le modèle aboutit à trois résultats principaux. Premièrement, les journaux publient presque toujours. Avec nos valeurs, seule une censure quasi certaine les arrête (<span class="gr">α</span> ≥ 29/30 pour le NYT, <span class="gr">β</span> ≥ 14/15 pour le WP), car le bénéfice de la publication est grand par rapport aux frais de justice. Deuxièmement, Nixon ne poursuit le NYT que s'il a de bonnes chances de faire censurer les deux journaux, puisque poursuivre le NYT seul laisse le WP publier à sa place. Le modèle reproduit donc l'issue de 1971, où les deux journaux ont publié et ont été poursuivis, lorsque les chances de l'administration sont bonnes mais pas certaines. Enfin, ce qui compte n'est pas le niveau des frais de justice mais leur répartition entre les journaux et l'administration. Des frais de justice élevés n'empêchent la publication que s'ils pèsent davantage sur les journaux que sur l'État.</p>
+
+<h1 id="s2"><span class="n">2.</span>Les joueurs et l'ordre des coups</h1>
+<p>L'histoire implique trois joueurs. Chacun compare ce qu'il peut gagner à ce qu'il risque de perdre.</p>
+<p>Le New York Times (NYT) est l'un des journaux les plus influents des États-Unis et le premier à recevoir les documents. Il ouvre le jeu et doit choisir s'il publie. Publier lui apporte du prestige et des lecteurs, et sert l'intérêt public. En contrepartie, il risque un procès, des frais de justice et une éventuelle censure.</p>
+<p>L'administration Nixon est le gouvernement américain, dirigé par le président Richard Nixon depuis 1969. Elle veut protéger les informations classifiées et son image. Elle ne peut pas empêcher directement une publication, mais elle peut réagir en poursuivant le journal qui publie. Un procès coûte cher et n'est utile que s'il a de bonnes chances d'aboutir.</p>
+<p>Le Washington Post (WP) est l'autre grand quotidien national, basé dans la capitale. Il reçoit lui aussi les documents, mais il décide après avoir observé les choix du NYT et de l'administration. Son choix dépend donc de l'importance de l'information, mais aussi de la situation créée par les deux autres joueurs.</p>
+<p>En plus de ces trois joueurs, il y a les tribunaux. Ils ne font aucun choix stratégique. Ils tranchent chaque affaire au hasard, avec des probabilités connues de tous.</p>
+<p>Les joueurs décident dans cet ordre :</p>
+<ol class="steps">
+  <li>Le NYT décide s'il publie.</li>
+  <li>Si le NYT a publié, Nixon décide s'il le poursuit. S'il ne le poursuit pas, le jeu s'arrête. Les documents sont déjà publics, et le WP n'a plus rien à gagner à les publier à son tour.</li>
+  <li>Le WP décide s'il publie. Il joue dans deux situations : si le NYT n'a pas publié, ou si le NYT a publié et a été poursuivi.</li>
+  <li>Si le WP a publié, Nixon décide s'il le poursuit.</li>
+</ol>
+
+<h1 id="s3"><span class="n">3.</span>Les issues possibles</h1>
+<p>Le jeu peut se terminer de sept façons différentes, selon les choix successifs des joueurs (voir la figure 1 en annexe A).</p>
+<p>Dans trois cas, l'histoire se termine sans aucun procès :</p>
+<ul class="dash">
+  <li>Aucun journal ne publie. Les documents restent secrets, et Nixon n'a pas besoin de réagir (cas 7).</li>
+  <li>Le NYT publie et Nixon ne le poursuit pas. Les documents deviennent publics sans procès. Le jeu s'arrête ici, puisque le WP n'a rien à gagner à publier une information déjà connue (cas 4).</li>
+  <li>Le NYT ne publie pas, le WP publie, et Nixon ne le poursuit pas. Seul le WP publie, et il n'y a pas de procès (cas 6).</li>
+</ul>
+<p>Dans trois autres cas, un seul journal est poursuivi :</p>
+<ul class="dash">
+  <li>Le NYT publie, Nixon le poursuit, et le WP choisit de ne pas publier. Seul le NYT est poursuivi, devant le tribunal de district (cas 3).</li>
+  <li>Le NYT publie, Nixon le poursuit, le WP publie aussi, mais Nixon ne le poursuit pas. Seul le NYT est poursuivi, et le WP publie librement (cas 2).</li>
+  <li>Le NYT ne publie pas, le WP publie, et Nixon le poursuit. Seul le WP est poursuivi, devant la Cour suprême (cas 5).</li>
+</ul>
+<p>Enfin, dans le dernier cas (cas 1), les deux journaux sont poursuivis. Le NYT publie, Nixon le poursuit, le WP publie aussi, et Nixon le poursuit également. Historiquement, c'est le scénario qui s'est produit. Les deux journaux ont publié et ont été poursuivis. La Cour suprême a finalement tranché en leur faveur le 30 juin 1971 (Columbia Global Freedom of Expression, s.d.).</p>
+<p>Lorsqu'il y a un procès, ce sont les tribunaux qui décident, et l'issue est incertaine. Pour simplifier, chaque journal est associé à un seul tribunal. L'affaire contre le NYT est jugée par le tribunal de district, et celle contre le WP par la Cour suprême. En réalité, les deux journaux ont d'abord été jugés par des juridictions inférieures, puis la Cour suprême a tranché les deux affaires ensemble. Nous supposons aussi que les deux issues sont indépendantes. Le procès contre le NYT aboutit avec la probabilité <span class="gr">α</span>. Celui contre le WP aboutit avec la probabilité <span class="gr">β</span>. Les gains de l'arbre du jeu (figure 1, annexe A) sont donc des gains espérés qui intègrent déjà ces probabilités. Si le procès aboutit, le journal est censuré et ne tire aucun bénéfice de la publication, mais il paie quand même ses frais de justice. S'il échoue, le journal conserve le bénéfice de la publication, moins ses frais.</p>
+
+<h1 id="s4"><span class="n">4.</span>L'impact des frais de justice et des probabilités</h1>
+<p>Un procès coûte de l'argent au journal, même s'il le gagne. S'il le perd, il est en plus censuré et ne tire aucun bénéfice de la publication. Plus les frais et le risque de perdre sont élevés, moins le journal a envie de publier. Nixon fait le calcul inverse. Un procès n'en vaut la peine que si ses chances de succès compensent les frais. La question est donc : à partir de quelle probabilité les journaux publient-ils, et à partir de quelle probabilité Nixon poursuit-il ?</p>
+<p>Les valeurs que nous utilisons sont les suivantes (détails en annexe B). Publier rapporte 300 à un journal, et être censuré lui rapporte 0. Pour Nixon, l'issue vaut 300 si aucun journal ne publie, 200 si les journaux sont censurés, -25 si un seul publie et -50 si les deux publient. Chaque procès coûte au journal et à Nixon, quelle que soit l'issue : c_DC = 10 au tribunal de district (NYT) et c_SC = 20 à la Cour suprême (WP). 1 - <span class="gr">α</span> et 1 - <span class="gr">β</span> sont les probabilités que les tribunaux tranchent en faveur du NYT et du WP.</p>
+<p>L'analyse commence par la dernière décision de Nixon, face au WP (les calculs se trouvent dans les annexes C et D). Si seul le WP a publié, Nixon le poursuit dès que :</p>
+<div class="eq"><math display="block"><mi>β</mi><mo>&gt;</mo><mfrac><msub><mi>c</mi><mtext>SC</mtext></msub><mn>225</mn></mfrac><mo>≈</mo><mn>0.09</mn></math><span class="no">(1)</span></div>
+<p>La censure lui rapporte bien plus que les frais. Si le NYT est déjà poursuivi, il poursuit le WP si :</p>
+<div class="eq"><math display="block"><mi>β</mi><mo>&gt;</mo><mfrac><msub><mi>c</mi><mtext>SC</mtext></msub><mrow><mn>200</mn><mi>α</mi><mo>+</mo><mn>25</mn></mrow></mfrac></math><span class="no">(2)</span></div>
+<p>Plus ses chances de faire censurer le NYT sont bonnes, plus il a envie de poursuivre aussi le WP, car censurer un seul journal ne vaut pas grand-chose si l'autre publie.</p>
+<p>Le WP anticipe cette réaction et publie tant que :</p>
+<div class="eq"><math display="block"><mi>β</mi><mo>&lt;</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>c</mi><mtext>SC</mtext></msub><mn>300</mn></mfrac><mo>≈</mo><mn>0.93</mn></math><span class="no">(3)</span></div>
+<p>Le bénéfice de la publication est si grand par rapport aux frais que seule une défaite quasi certaine l'arrête.</p>
+<p>En remontant d'une étape, Nixon doit décider s'il poursuit le NYT. S'il ne le fait pas, le jeu se termine avec une seule publication. S'il le fait, il donne au WP la possibilité de publier à son tour. Si le WP renonce de toute façon (β ≥ 0.93), Nixon poursuit dès que :</p>
+<div class="eq"><math display="block"><mi>α</mi><mo>&gt;</mo><mfrac><msub><mi>c</mi><mtext>DC</mtext></msub><mn>225</mn></mfrac><mo>≈</mo><mn>0.04</mn></math><span class="no">(4)</span></div>
+<p>Sinon, poursuivre le NYT seul n'en vaut jamais la peine. Nixon ne poursuit que s'il est prêt à poursuivre aussi le WP, et seulement si :</p>
+<div class="eq"><math display="block"><mn>200</mn><mi>α</mi><mi>β</mi><mo>+</mo><mn>25</mn><mi>α</mi><mo>+</mo><mn>25</mn><mi>β</mi><mo>&gt;</mo><mn>25</mn><mo>+</mo><msub><mi>c</mi><mtext>DC</mtext></msub><mo>+</mo><msub><mi>c</mi><mtext>SC</mtext></msub><mo>=</mo><mn>55</mn></math><span class="no">(5)</span></div>
+<p>Le membre de gauche de l'équation (5) est le gain espéré des deux procès. Le membre de droite correspond à leurs coûts, plus la perte liée à la publication du WP. Autrement dit, Nixon ne traîne les journaux en justice que si ses chances de gagner sont suffisantes devant les deux tribunaux. Par exemple, si <span class="gr">α</span> = <span class="gr">β</span>, ces probabilités doivent dépasser environ 0.41.</p>
+<p>Enfin, le NYT, qui joue en premier, publie toujours s'il n'est pas poursuivi. S'il s'attend à un procès, il ne publie que si :</p>
+<div class="eq"><math display="block"><mi>α</mi><mo>&lt;</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>c</mi><mtext>DC</mtext></msub><mn>300</mn></mfrac><mo>≈</mo><mn>0.97</mn></math><span class="no">(6)</span></div>
+<p>Son seuil est un peu plus élevé que celui du WP, car un procès au tribunal de district coûte moins cher qu'un procès devant la Cour suprême.</p>
+
+<h1 id="s5"><span class="n">5.</span>Quand les documents ne sont-ils pas publiés ?</h1>
+<p>Pour garder les documents secrets, arrêter le NYT ne suffit pas, car le WP peut toujours publier si le NYT renonce. Il faut arrêter les deux journaux, ce qui demande deux conditions. Premièrement, la menace de Nixon doit être crédible. Il doit réellement avoir intérêt à poursuivre, sinon le journal publie sans risque et obtient 300 au lieu de 0. Deuxièmement, le procès doit coûter au journal plus qu'il ne lui rapporte, parce que la censure est très probable, que les frais sont élevés, ou que publier rapporte peu. Les trois scénarios suivants montrent comment ces conditions peuvent être remplies (calculs en annexe E).</p>
+<p>Le premier scénario se produit lorsque les tribunaux sont presque certains de trancher en faveur du gouvernement. Avec les valeurs de base, aucun journal ne publie dès que <span class="gr">α</span> ≥ 29/30 ≈ 0.97 et <span class="gr">β</span> ≥ 14/15 ≈ 0.93. Le WP sait qu'il sera poursuivi et presque sûrement censuré. Il paierait 20 de frais pour un bénéfice quasi nul. Le NYT raisonne de la même façon. Il sait aussi que Nixon n'hésitera pas à le poursuivre, puisque le WP ne prendra pas le relais. Par exemple, avec <span class="gr">α</span> = <span class="gr">β</span> = 0.98, publier ferait perdre en moyenne 14 au WP et 4 au NYT. Les journaux se taisent alors, car un procès qu'ils sont presque sûrs de perdre ne leur apporterait que des frais.</p>
+<p>Le deuxième scénario se produit lorsque publier rapporte peu aux journaux. Si le bénéfice de la publication n'est que de 30 au lieu de 300, par exemple parce que les ventes supplémentaires sont faibles, les seuils de publication deviennent <span class="gr">α</span> &lt; 2/3 pour le NYT et <span class="gr">β</span> &lt; 1/3 pour le WP. Avec <span class="gr">α</span> = 0.7 et <span class="gr">β</span> = 0.4, Nixon a toujours intérêt à poursuivre, et aucun journal ne publie. Pourtant, les chances des journaux au tribunal ne sont pas mauvaises. Le WP aurait 60 % de chances de gagner. Mais le gain espéré ne suffit plus à couvrir les frais. Moins la publication rapporte, plus un journal doit avoir confiance dans les tribunaux pour prendre le risque de publier.</p>
+<p>Le troisième scénario se produit lorsque les frais de justice pèsent davantage sur les journaux que sur le gouvernement. Imaginons que le NYT paie 100 pour un procès au tribunal de district et le WP 150 devant la Cour suprême, tandis que Nixon paie toujours 10 et 20. Pour les journaux, ces coûts ne sont pas seulement des honoraires d'avocats. Ils comprennent aussi le fait d'être censuré pendant le procès et, pour le WP, le risque que son entrée en bourse échoue, puisqu'elle avait lieu au même moment. Le NYT ne publie alors que si <span class="gr">α</span> &lt; 2/3, et le WP seulement si <span class="gr">β</span> &lt; 0.5. Avec <span class="gr">α</span> = 0.7 et <span class="gr">β</span> = 0.6, aucun journal ne publie, alors que le WP avait encore 40 % de chances de gagner. Comme les procès coûtent peu à l'administration, ses menaces restent crédibles.</p>
+<p>Ces situations montrent que ce n'est pas seulement le niveau des frais de justice qui compte, mais surtout leur répartition entre les joueurs. Un procès a deux effets. D'un côté, il décourage les journaux de publier. Le NYT publie si <span class="gr">α</span> &lt; 1 – c_DC/300 (équation 6), et le WP si <span class="gr">β</span> &lt; 1 – c_SC/300 (équation 3). De l'autre, il décourage Nixon de poursuivre puisqu'il paie lui aussi des frais. Il ne poursuit le WP seul que si <span class="gr">β</span> &gt; c_SC/225 (équation 1).</p>
+<p>Si les coûts du troisième scénario (100 et 150) s'appliquaient aussi à l'administration, Nixon ne poursuivrait le WP que si <span class="gr">β</span> &gt; 150/225 ≈ 0.67. Avec <span class="gr">β</span> = 0.6, il ne le poursuivrait pas et le WP publierait. Poursuivre le NYT deviendrait alors inutile, puisque les documents sortiraient de toute façon par le WP. Le NYT publierait donc sans être poursuivi. Avec les mêmes probabilités, des frais élevés pour tout le monde ne gardent plus les documents secrets. Ils mènent à une publication sans aucun procès.</p>
+<p>Des frais de justice élevés n'empêchent donc la publication que s'ils pèsent davantage sur les journaux que sur l'administration. L'État dispose de ses propres avocats et ne risque pas la faillite, alors qu'un journal met en jeu sa survie financière et, pour le WP, son entrée en bourse. Avec les valeurs de base, les frais (10 et 20) sont faibles par rapport à ce que les journaux peuvent gagner (300). Cela explique pourquoi les journaux publient, sauf si la censure est quasi certaine. Le coût plus élevé de la Cour suprême rend tout de même la décision du WP un peu plus difficile. Il ne publie que si β &lt; 0.93, contre α &lt; 0.97 pour le NYT.</p>
+
+<h1 id="s6"><span class="n">6.</span>Les équilibres du jeu (ENPS)</h1>
+<p>Les gains reflètent les objectifs de chaque joueur. Les journaux veulent publier. Ils obtiennent 300 s'ils publient sans être censurés et 0 sinon, moins les frais s'ils sont poursuivis. Nixon veut garder le secret. Il préfère qu'aucun journal ne publie (300), puis que les journaux soient censurés (200), plutôt qu'un seul journal publie (-25) ou que les deux publient (-50). Ces gains sont aussi cohérents d'un sous-jeu à l'autre, car une même situation donne toujours le même gain, quel que soit le chemin qui y mène. Par exemple, Nixon obtient -25 dès qu'un seul journal publie, que ce soit le NYT ou le WP.</p>
+<p>Pour trouver l'équilibre de Nash parfait en sous-jeux (ENPS), nous utilisons l'induction à rebours. Nous partons des dernières décisions, les choix de Nixon face au WP, et remontons jusqu'au choix du NYT. À chaque étape, le joueur choisit l'action qui lui rapporte le plus, en anticipant ce que feront les joueurs suivants. Prenons <span class="gr">α</span> = <span class="gr">β</span> = 0.5, ce qui signifie que l'issue du procès est incertaine (voir les tableaux 1 à 5 en annexe F).</p>
+<p>Nixon a intérêt à poursuivre le WP dans les deux situations. Si le NYT est déjà poursuivi, poursuivre le WP lui rapporte -5 au lieu de -47.5. Si le NYT n'a pas publié et que le WP publie, cela lui rapporte 67.5 au lieu de -25. Le WP sait donc qu'il sera poursuivi. Il publie quand même, car il obtient 130 en moyenne contre 0 s'il se tait. Nixon anticipe que le WP publiera, il a donc intérêt à poursuivre le NYT et obtient -5 au lieu de -25. Enfin, le NYT publie, car il obtient 140 en publiant et 0 sinon.</p>
+<p>L'ENPS est donc :</p>
+<ul class="dash">
+  <li>NYT : publier.</li>
+  <li>WP : publier si le NYT est poursuivi ; publier si le NYT n'a pas publié.</li>
+  <li>Nixon : poursuivre le NYT ; poursuivre le WP si le NYT est poursuivi ; poursuivre le WP si le NYT n'a pas publié.</li>
+</ul>
+<p>Cet équilibre mène au cas 1. Les deux journaux publient et sont poursuivis, avec des gains de 140 pour le NYT, 130 pour le WP et -5 pour Nixon. C'est exactement ce qui s'est passé en 1971. Nos gains expliquent donc l'issue historique. Chaque journal publie parce que le gain espéré est supérieur aux coûts, et Nixon poursuit parce qu'il a une chance suffisante de faire censurer les deux journaux.</p>
+<p>L'ENPS change selon les valeurs de <span class="gr">α</span> et <span class="gr">β</span> (conditions détaillées en annexe D). Lorsqu'aucun procès n'est presque certain d'aboutir (<span class="gr">α</span> &lt; 29/30 et <span class="gr">β</span> &lt; 14/15), les deux journaux sont prêts à publier. Tout dépend alors de Nixon. Il ne poursuit le NYT que s'il est prêt à poursuivre aussi le WP et si ses chances de gagner sont suffisantes devant les deux tribunaux (équation 5). On obtient alors le cas 1. L'équation (5) peut se réécrire :</p>
+<div class="eq"><math display="block"><mi>β</mi><mo>&gt;</mo><mfrac><mrow><mn>55</mn><mo>−</mo><mn>25</mn><mi>α</mi></mrow><mrow><mn>200</mn><mi>α</mi><mo>+</mo><mn>25</mn></mrow></mfrac></math><span class="no">(7)</span></div>
+<p>Le seuil que <span class="gr">β</span> doit dépasser n'est donc pas fixe : il dépend de α. Meilleures sont les chances de Nixon contre le NYT, plus faibles sont les chances dont il a besoin contre le WP. Par exemple, avec <span class="gr">α</span> = 0.5, <span class="gr">β</span> doit seulement dépasser 0.34, alors qu'avec <span class="gr">α</span> = 0.3, <span class="gr">β</span> doit dépasser 0.56. En combinant l'équation (7) avec les seuils de publication des journaux (équations 3 et 6), le cas 1 n'est possible que si α est compris entre environ 0.15 et 0.97 et <span class="gr">β</span> entre environ 0.14 et 0.93 (annexe D, point 5). Dans le cas particulier <span class="gr">α</span> = <span class="gr">β</span>, les deux probabilités doivent être comprises entre 0.41 et 0.93. Le modèle reproduit donc l'issue de 1971 lorsque les chances de l'administration sont bonnes devant les deux tribunaux, mais pas quasi certaines. Si l'équation (5) n'est pas vérifiée, Nixon ne poursuit pas, et le NYT publie sans procès (cas 4).</p>
+<p>Lorsque le procès contre le WP est presque certain d'aboutir (<span class="gr">β</span> ≥ 14/15), le WP ne publie jamais, et Nixon n'a affaire qu'à un seul journal. Il poursuit le NYT dès que <span class="gr">α</span> &gt; 10/225, et le NYT publie quand même tant que <span class="gr">α</span> &lt; 29/30. Seul le NYT publie, et il est poursuivi (cas 3). Si <span class="gr">α</span> ≤ 10/225, Nixon ne le poursuit pas et le NYT publie sans procès (cas 4). Si <span class="gr">α</span> ≥ 29/30, aucun journal ne publie (cas 7).</p>
+<p>Enfin, lorsque seul le procès contre le NYT est presque certain d'aboutir (<span class="gr">α</span> ≥ 29/30 et <span class="gr">β</span> &lt; 14/15), le NYT ne publie que si Nixon renonce à le poursuivre, c'est-à-dire si 200<span class="gr">αβ</span> + 25<span class="gr">α</span> + 25<span class="gr">β</span> ≤ 55 (cas 4). Sinon, le NYT se tait, et le WP publie, avant d'être poursuivi (cas 5).</p>
+<p>Avec <span class="gr">α</span> = <span class="gr">β</span> = 0.98, par exemple, l'ENPS mène au cas 7 et aucun journal ne publie (annexe F). Nixon poursuivrait le NYT s'il publiait, mais ce procès n'a jamais lieu. La menace seule suffit à arrêter le NYT.</p>
+<p>Enfin, deux issues ne sont jamais des équilibres. Le cas 2 ne se produit jamais. Poursuivre le NYT puis laisser le WP publier coûte un procès à Nixon sans empêcher la publication, il préfère donc ne pas poursuivre du tout. Le cas 6 ne se produit jamais non plus. Le NYT ne renonce que s'il craint un procès, et Nixon ne le menace que s'il est prêt à poursuivre aussi le WP. Donc si le WP publie, il est poursuivi.</p>
+
+<h1 id="s7"><span class="n">7.</span>Conclusion</h1>
+<p>Ce travail a modélisé l'affaire des Pentagon Papers comme un jeu séquentiel entre le NYT, l'administration Nixon et le WP, où l'issue des procès dépend du hasard. L'induction à rebours explique les deux comportements dont nous sommes partis. Les journaux publient parce que le gain espéré de la publication est bien supérieur au coût d'un procès, même lorsque l'issue judiciaire est incertaine. Nixon les poursuit parce que censurer un seul journal est inutile si l'autre publie. Un procès contre le NYT n'a donc de sens que s'il est prêt à poursuivre aussi le WP et s'il a de bonnes chances de gagner devant les deux tribunaux. Avec <span class="gr">α</span> = <span class="gr">β</span> = 0.5, l'ENPS mène exactement à l'issue historique : les deux journaux publient et sont poursuivis. Plus généralement, cette issue se produit lorsque α et β sont assez élevés mais pas quasi certains, par exemple entre 0.41 et 0.93 lorsque <span class="gr">α</span> = <span class="gr">β</span>.</p>
+<p>L'analyse montre aussi qu'un secret est difficile à garder. Pour garder tous les documents secrets, les deux journaux doivent être arrêtés en même temps. Cela demande une menace crédible de Nixon et un procès qui coûte au journal plus qu'il ne lui rapporte. Cela n'arrive que si la censure est quasi certaine, si publier rapporte peu, ou si les coûts pèsent beaucoup plus sur la presse que sur l'État. Dans ce dernier cas, la menace seule fait taire les journaux, sans qu'aucun procès n'ait lieu. Enfin, deux issues ne sont jamais des équilibres : poursuivre le NYT puis laisser le WP publier (cas 2), et laisser le WP publier seul sans le poursuivre (cas 6).</p>
+<p>Le modèle repose toutefois sur plusieurs simplifications. Chaque journal est associé à un seul tribunal, alors que la Cour suprême a en réalité tranché les deux affaires ensemble. Les issues des deux procès sont aussi supposées indépendantes, alors qu'elles étaient étroitement liées. Les probabilités α et β sont connues de tous, alors que l'administration et les journaux avaient probablement des avis différents sur leurs chances. Les gains sont choisis de manière en partie arbitraire, et les joueurs sont neutres face au risque. Enfin, le WP ne gagne rien si le NYT publie sans être poursuivi, et Daniel Ellsberg, qui a remis les documents à plusieurs journaux, n'est pas un joueur du modèle.</p>
+<p>Plusieurs pistes permettraient de prolonger ce travail. Nous pourrions introduire de l'information incomplète, par exemple un gouvernement qui connaît mieux ses chances de gagner que les journaux, ou des probabilités α et β corrélées. Nous pourrions aussi ajouter Ellsberg comme joueur stratégique, ou les autres journaux qui ont publié après le WP. Ces extensions permettraient de vérifier si la logique du modèle tient toujours. Par exemple, avec davantage de journaux capables de publier, la censure serait plus difficile et les procès moins rentables pour le gouvernement.</p>
+</section>
+
+<!-- ======================= 8. RÉFÉRENCES ======================= -->
+<section class="pb ref">
+<h1 id="s8"><span class="n">8.</span>Références</h1>
+<p>Columbia Global Freedom of Expression. (s.d.). <i>New York Times Co. v. United States</i>. Columbia University. Consulté le 3 novembre 2026, sur <a href="https://globalfreedomofexpression.columbia.edu/cases/new-york-times-co-v-united-states">https://globalfreedomofexpression.columbia.edu/cases/new-york-times-co-v-united-states</a></p>
+<p style="margin-top:16pt">National Archives and Records Administration. (2011). <i>Pentagon Papers</i>. <a href="https://www.archives.gov/research/pentagon-papers/">https://www.archives.gov/research/pentagon-papers/</a></p>
+</section>
+
+<!-- ======================= 9. ANNEXES ======================= -->
+<section class="pb">
+<h1 id="s9" style="margin-bottom:2pt"><span class="n">9.</span>Annexes</h1>
+<h3 id="a"><span class="n">9.1.</span>Annexe A : Arbre du jeu</h3>
+<p class="cap">Figure 1 : Arbre du jeu des Pentagon Papers</p>
+<img class="fig" src="figure1_arbre_fr.svg" alt="Arbre du jeu">
+
+<h3 id="b"><span class="n">9.2.</span>Annexe B : Valeurs des gains et probabilités</h3>
+<p>Frais de justice (payés par le journal poursuivi et par Nixon)</p>
+<ul class="dot">
+  <li>Tribunal de district (procès contre le NYT) : c_DC = 10</li>
+  <li>Cour suprême (procès contre le WP) : c_SC = 20</li>
+</ul>
+<p>Gains de Nixon (selon le nombre de journaux qui ont publié à la fin)</p>
+<ul class="dot">
+  <li>Aucun journal ne publie : 300</li>
+  <li>Les journaux ont publié mais sont censurés : 200</li>
+  <li>Un seul journal publie : −25</li>
+  <li>Les deux journaux publient : −50</li>
+</ul>
+<p>Gains du NYT et du WP</p>
+<ul class="dot">
+  <li>Publie (sans être censuré) : 300</li>
+  <li>Ne publie pas, ou est censuré : 0 (un journal censuré paie quand même ses frais)</li>
+</ul>
+<p>Probabilités</p>
+<ul class="dot">
+  <li><span class="gr">α</span> : probabilité que le procès contre le NYT aboutisse au tribunal de district (1 – <span class="gr">α</span> : probabilité qu'il échoue)</li>
+  <li><span class="gr">β</span> : probabilité que le procès contre le WP aboutisse à la Cour suprême (1 – <span class="gr">β</span> : probabilité qu'il échoue)</li>
+  <li><span class="gr">α</span> et <span class="gr">β</span> sont supposées indépendantes.</li>
+</ul>
+
+<h3 id="c"><span class="n">9.3.</span>Annexe C : Calcul des gains espérés</h3>
+<p>New York Times :</p>
+<ul class="dot">
+  <li>Publie, pas de procès : 300</li>
+  <li>Publie et est poursuivi (quoi que fasse le WP ensuite) : <span class="gr">α</span> × 0 + (1 − <span class="gr">α</span>) × 300 − 10 = 290 − 300<span class="gr">α</span></li>
+  <li>Ne publie pas : 0</li>
+</ul>
+<p>L'affaire du NYT n'est tranchée qu'au tribunal de district. Ce que fait le WP ensuite ne change rien pour lui.</p>
+<p>Washington Post :</p>
+<ul class="dot">
+  <li>Publie et est poursuivi (que le NYT ait publié ou non) : <span class="gr">β</span> × 0 + (1 − <span class="gr">β</span>) × 300 − 20 = 280 − 300<span class="gr">β</span></li>
+  <li>Publie, pas de procès : 300</li>
+  <li>Ne publie pas, ou le NYT a publié sans être poursuivi : 0</li>
+</ul>
+<p>Nixon :</p>
+<ul class="dot">
+  <li>Le NYT publie, pas de procès : −25</li>
+  <li>Le NYT publie et est poursuivi ; le WP ne publie pas : <span class="gr">α</span> × 200 + (1 − <span class="gr">α</span>) × (−25) − 10 = 225<span class="gr">α</span> − 35</li>
+  <li>Le NYT publie et est poursuivi ; le WP publie et n'est pas poursuivi : <span class="gr">α</span> × (−25) + (1 − <span class="gr">α</span>) × (−50) − 10 = 25<span class="gr">α</span> − 60</li>
+  <li>Le NYT publie et est poursuivi ; le WP publie et est poursuivi : <span class="gr">αβ</span> × 200 + <span class="gr">α</span>(1 − <span class="gr">β</span>) × (−25) + (1 − <span class="gr">α</span>)<span class="gr">β</span> × (−25) + (1 − <span class="gr">α</span>)(1 − <span class="gr">β</span>) × (−50) − 30 = 200<span class="gr">αβ</span> + 25<span class="gr">α</span> + 25<span class="gr">β</span> − 80</li>
+  <li>Le NYT ne publie pas ; le WP publie et est poursuivi : <span class="gr">β</span> × 200 + (1 − <span class="gr">β</span>) × (−25) − 20 = 225<span class="gr">β</span> − 45</li>
+  <li>Le NYT ne publie pas ; le WP publie et n'est pas poursuivi : −25</li>
+  <li>Aucun journal ne publie : 300</li>
+</ul>
+
+<h3 id="d"><span class="n">9.4.</span>Annexe D : Calcul des seuils (induction à rebours)</h3>
+<p>Cette annexe applique l'induction à rebours. Nous partons de la dernière décision (Nixon face au WP) et remontons jusqu'au NYT. À chaque étape, nous comparons les gains des deux actions possibles, à l'aide des gains espérés de l'annexe C.</p>
+<ol class="app">
+  <li>Nixon poursuit-il le WP ?
+    <ul class="dot" style="margin-top:6pt">
+      <li>Si le NYT n'a pas publié : 225<span class="gr">β</span> − 45 &gt; −25 ⇔ <span class="gr">β</span> &gt; 20/225 ≈ 0.09</li>
+      <li>Si le NYT a publié et est poursuivi : 200<span class="gr">αβ</span> + 25<span class="gr">α</span> + 25<span class="gr">β</span> − 80 &gt; 25<span class="gr">α</span> − 60 ⇔ <span class="gr">β</span>(200<span class="gr">α</span> + 25) &gt; 20 ⇔ <span class="gr">β</span> &gt; 20/(200<span class="gr">α</span> + 25)</li>
+    </ul></li>
+  <li>Le WP publie-t-il ?
+    <ul class="dot" style="margin-top:6pt">
+      <li>Si Nixon ne le poursuit pas : 300 &gt; 0, donc il publie.</li>
+      <li>Si Nixon le poursuit : 280 − 300<span class="gr">β</span> &gt; 0 ⇔ <span class="gr">β</span> &lt; 14/15 ≈ 0.93.</li>
+      <li>Lorsque <span class="gr">β</span> ≥ 14/15, Nixon poursuit le WP, puisque 14/15 est supérieur aux deux seuils du point 1 (20/225 et 20/(200α + 25) ≤ 0.8). Le WP publie donc si et seulement si <span class="gr">β</span> &lt; 14/15.</li>
+    </ul></li>
+  <li>Nixon poursuit-il le NYT ? (s'il ne le fait pas, il obtient −25)
+    <ul class="dot" style="margin-top:6pt">
+      <li>Si <span class="gr">β</span> ≥ 14/15, le WP ne publie pas : 225<span class="gr">α</span> − 35 &gt; −25 ⇔ <span class="gr">α</span> &gt; 10/225 ≈ 0.04.</li>
+      <li>Si <span class="gr">β</span> &lt; 14/15, le WP publiera. En poursuivant le NYT, Nixon sait qu'il devra ensuite décider s'il poursuit aussi le WP :
+        <ul>
+          <li>S'il ne poursuit pas le WP, il obtient 25α − 60, ce qui n'est jamais supérieur à −25 (il faudrait α &gt; 1.4). Poursuivre le NYT seul n'est donc jamais rentable, ce qui explique pourquoi le cas 2 n'est jamais un équilibre.</li>
+          <li>S'il poursuit aussi le WP, il obtient 200αβ + 25α + 25β − 80, ce qui est mieux que −25 si 200αβ + 25α + 25β &gt; 55.</li>
+          <li>Cette menace est crédible : lorsque cette condition est vérifiée, Nixon voudra effectivement poursuivre le WP le moment venu (point 1), puisque 200αβ + 25β &gt; 55 − 25α ≥ 30 &gt; 20.</li>
+        </ul></li>
+    </ul></li>
+  <li>Le NYT publie-t-il ?
+    <ul class="dot" style="margin-top:6pt">
+      <li>Si Nixon ne le poursuit pas : 300 &gt; 0, donc il publie.</li>
+      <li>Si Nixon le poursuit : 290 − 300α &gt; 0 ⇔ α &lt; 29/30 ≈ 0.97.</li>
+      <li>Le NYT ne renonce donc que si α ≥ 29/30 et que Nixon le poursuit.</li>
+    </ul></li>
+  <li>Intervalles de α et β pour le cas 1 (issue historique)
+    <ul class="dot" style="margin-top:6pt">
+      <li>Le cas 1 exige α &lt; 29/30 (point 4), β &lt; 14/15 (point 2) et 200αβ + 25α + 25β &gt; 55 (point 3). En isolant β dans cette dernière condition : β(200α + 25) &gt; 55 − 25α ⇔ β &gt; (55 − 25α)/(200α + 25). Ce seuil diminue lorsque α augmente : meilleures sont les chances de Nixon contre le NYT, plus faibles sont celles dont il a besoin contre le WP.</li>
+      <li>Exemples. Pour α = 0.5, le seuil vaut (55 − 25 × 0.5)/(200 × 0.5 + 25) = 42.5/125 = 0.34. Pour α = 0.3, il vaut (55 − 25 × 0.3)/(200 × 0.3 + 25) = 47.5/85 ≈ 0.56.</li>
+      <li>Seuil sur α. Pour que Nixon poursuive et que le WP publie, il faut (55 − 25α)/(200α + 25) &lt; β &lt; 14/15. Un tel β n'existe que si (55 − 25α)/(200α + 25) &lt; 14/15 ⇔ 15(55 − 25α) &lt; 14(200α + 25) ⇔ 825 − 375α &lt; 2800α + 350 ⇔ 475 &lt; 3175α ⇔ α &gt; 19/127 ≈ 0.15.</li>
+      <li>Seuil sur β. Comme α &lt; 29/30, le seuil est toujours supérieur à sa valeur en α = 29/30, qui vaut (55 − 25 × 29/30)/(200 × 29/30 + 25) = 37/262 ≈ 0.14. Comme β doit dépasser ce seuil, β &gt; 0.14.</li>
+      <li>Résultat. Le cas 1 n'est possible que si 0.15 &lt; α &lt; 0.97 et 0.14 &lt; β &lt; 0.93, avec en plus β &gt; (55 − 25α)/(200α + 25).</li>
+      <li>Cas α = β = p. La condition de Nixon devient 200p² + 50p − 55 &gt; 0 ⇔ p &gt; (−50 + √46,500)/400 ≈ 0.41. Le cas 1 est donc l'équilibre pour 0.41 &lt; p &lt; 0.93.</li>
+    </ul></li>
+</ol>
+
+<h3 id="e"><span class="n">9.5.</span>Annexe E : Cas de non-publication</h3>
+<p>Scénario 1 : valeurs de base, <span class="gr">α</span> ≥ 29/30 et <span class="gr">β</span> ≥ 14/15</p>
+<ul class="dot">
+  <li>Nixon poursuit le WP, puisque <span class="gr">β</span> &gt; 20/225 et <span class="gr">β</span> &gt; 20/(200<span class="gr">α</span> + 25).</li>
+  <li>Le WP ne publie pas : 280 − 300<span class="gr">β</span> ≤ 0.</li>
+  <li>Nixon poursuit le NYT, puisque le WP ne publie pas et que <span class="gr">α</span> &gt; 10/225.</li>
+  <li>Le NYT ne publie pas : 290 − 300<span class="gr">α</span> ≤ 0.</li>
+  <li>Si le NYT ne publie pas, le WP est poursuivi et ne publie pas non plus. Aucun journal ne publie.</li>
+  <li>Exemple : voir <span class="gr">α</span> = <span class="gr">β</span> = 0.98 en annexe F.</li>
+</ul>
+<p>Scénario 2 : bénéfice de la publication = 30, <span class="gr">α</span> = 0.7 et <span class="gr">β</span> = 0.4 (autres valeurs inchangées)</p>
+<ul class="dot">
+  <li>Seuils de publication : le NYT publie si 30(1 − <span class="gr">α</span>) − 10 &gt; 0 ⇔ <span class="gr">α</span> &lt; 2/3, et le WP si 30(1 − <span class="gr">β</span>) − 20 &gt; 0 ⇔ <span class="gr">β</span> &lt; 1/3.</li>
+  <li>Nixon poursuit le WP dans les deux situations : si le NYT n'a pas publié (0.4 &gt; 20/225 ≈ 0.09) et si le NYT est déjà poursuivi (0.4 &gt; 20/(200 × 0.7 + 25) ≈ 0.12).</li>
+  <li>Le WP ne publie pas : 0.6 × 30 − 20 = −2 &lt; 0.</li>
+  <li>Nixon poursuit le NYT, puisque le WP ne publie pas et que 0.7 &gt; 10/225. S'il le poursuit, il obtient 200 si le NYT est censuré et −25 sinon, moins 10 de frais : 0.7 × 200 + 0.3 × (−25) − 10 = 225 × 0.7 − 35 = 122.5. C'est plus que les −25 qu'il obtiendrait sans le poursuivre.</li>
+  <li>Le NYT ne publie pas : 0.3 × 30 − 10 = −1 &lt; 0.</li>
+</ul>
+<p>Scénario 3 : frais des journaux = 100 (NYT) et 150 (WP), frais de Nixon = 10 et 20, <span class="gr">α</span> = 0.7 et <span class="gr">β</span> = 0.6</p>
+<ul class="dot">
+  <li>Seuils de publication : le NYT publie si 300(1 − <span class="gr">α</span>) − 100 &gt; 0 ⇔ <span class="gr">α</span> &lt; 2/3, et le WP si 300(1 − <span class="gr">β</span>) − 150 &gt; 0 ⇔ <span class="gr">β</span> &lt; 0.5.</li>
+  <li>Nixon poursuit le WP : 0.6 &gt; 20/225 et 0.6 &gt; 20/(200 × 0.7 + 25) ≈ 0.12.</li>
+  <li>Le WP ne publie pas : 0.4 × 300 − 150 = −30 &lt; 0.</li>
+  <li>Nixon poursuit le NYT, puisque le WP ne publie pas et que 0.7 &gt; 10/225. Comme dans le scénario 2, il obtient 225 × 0.7 − 35 = 122.5, ce qui est plus que les −25 qu'il obtiendrait sans le poursuivre.</li>
+  <li>Le NYT ne publie pas : 0.3 × 300 − 100 = −10 &lt; 0.</li>
+</ul>
+<p>Contre-exemple : frais de 100 (tribunal de district) et 150 (Cour suprême) pour les deux parties, <span class="gr">α</span> = 0.7 et <span class="gr">β</span> = 0.6</p>
+<ul class="dot">
+  <li>Nixon ne poursuit le WP seul que si 225<span class="gr">β</span> − 25 − 150 &gt; −25 ⇔ <span class="gr">β</span> &gt; 150/225 ≈ 0.67. Avec <span class="gr">β</span> = 0.6, il ne le poursuit pas.</li>
+  <li>Si le NYT est déjà poursuivi, Nixon poursuit le WP si <span class="gr">β</span>(200<span class="gr">α</span> + 25) &gt; 150. Or 0.6 × 165 = 99 &lt; 150, il ne le poursuit donc pas non plus.</li>
+  <li>Le WP publie donc dans tous les cas (300 &gt; 0).</li>
+  <li>Nixon ne poursuit pas le NYT : s'il le faisait, le WP publierait, et il obtiendrait 25 × 0.7 − 50 − 100 = −132.5, ce qui est moins que −25.</li>
+  <li>Le NYT publie sans être poursuivi.</li>
+</ul>
+
+<h3 id="f"><span class="n">9.6.</span>Annexe F : Calcul détaillé de l'ENPS</h3>
+<p>Exemple 1 : <span class="gr">α</span> = <span class="gr">β</span> = 0.5</p>
+<p class="cap">Tableau 1 : Gains de chaque issue (NYT ; WP ; Nixon), <span class="gr">α</span> = <span class="gr">β</span> = 0.5</p>
+<table style="width:100%">
+  <tr><th style="width:10%">Cas</th><th style="width:27%">NYT</th><th style="width:26%">WP</th><th>Nixon</th></tr>
+  <tr><td>Cas 1</td><td>290 − 300 × 0.5 = 140</td><td>280 − 300 × 0.5 = 130</td><td>200 × 0.5 × 0.5 + 25 × 0.5<br>+ 25 × 0.5 − 80 = −5</td></tr>
+  <tr><td>Cas 2</td><td>290 − 300 × 0.5 = 140</td><td>300</td><td>25 × 0.5 − 60 = −47.5</td></tr>
+  <tr><td>Cas 3</td><td>290 − 300 × 0.5 = 140</td><td>0</td><td>225 × 0.5 − 35 = 77.5</td></tr>
+  <tr><td>Cas 4</td><td>300</td><td>0</td><td>−25</td></tr>
+  <tr><td>Cas 5</td><td>0</td><td>280 − 300 × 0.5 = 130</td><td>225 × 0.5 − 45 = 67.5</td></tr>
+  <tr><td>Cas 6</td><td>0</td><td>300</td><td>−25</td></tr>
+  <tr><td>Cas 7</td><td>0</td><td>0</td><td>300</td></tr>
+</table>
+<div class="keep">
+<p class="cap">Tableau 2 : Étape 1 – Nixon face au WP, <span class="gr">α</span> = <span class="gr">β</span> = 0.5</p>
+<table>
+  <tr><th>Situation</th><th>Poursuivre</th><th>Ne pas poursuivre</th><th>Choix de Nixon</th></tr>
+  <tr><td>NYT poursuivi, le WP publie</td><td>−5 (cas 1)</td><td>−47.5 (cas 2)</td><td>Poursuivre</td></tr>
+  <tr><td>NYT n'a pas publié, le WP publie</td><td>67.5 (cas 5)</td><td>−25 (cas 6)</td><td>Poursuivre</td></tr>
+</table></div>
+<div class="keep">
+<p class="cap">Tableau 3 : Étape 2 – le WP, <span class="gr">α</span> = <span class="gr">β</span> = 0.5</p>
+<table>
+  <tr><th>Situation</th><th>Publier</th><th>Ne pas publier</th><th>Choix du WP</th></tr>
+  <tr><td>NYT poursuivi</td><td>130 (cas 1)</td><td>0 (cas 3)</td><td>Publier</td></tr>
+  <tr><td>NYT n'a pas publié</td><td>130 (cas 5)</td><td>0 (cas 7)</td><td>Publier</td></tr>
+</table></div>
+<div class="keep">
+<p class="cap">Tableau 4 : Étape 3 – Nixon face au NYT, <span class="gr">α</span> = <span class="gr">β</span> = 0.5</p>
+<table>
+  <tr><th>Situation</th><th>Poursuivre</th><th>Ne pas poursuivre</th><th>Choix de Nixon</th></tr>
+  <tr><td>Le NYT publie</td><td>−5 (cas 1)</td><td>−25 (cas 4)</td><td>Poursuivre</td></tr>
+</table></div>
+<div class="keep">
+<p class="cap">Tableau 5 : Étape 4 – le NYT, <span class="gr">α</span> = <span class="gr">β</span> = 0.5</p>
+<table>
+  <tr><th>Situation</th><th>Publier</th><th>Ne pas publier</th><th>Choix du NYT</th></tr>
+  <tr><td>Début du jeu</td><td>140 (cas 1)</td><td>0 (cas 5)</td><td>Publier</td></tr>
+</table></div>
+<p>ENPS : NYT (publier) ; WP (publier, publier) ; Nixon (poursuivre, poursuivre, poursuivre).<br>Issue : cas 1, avec les gains (140 ; 130 ; −5).</p>
+
+<div class="keep" style="margin-top:6pt">
+<p>Exemple 2 : <span class="gr">α</span> = <span class="gr">β</span> = 0.98</p>
+<p class="cap">Tableau 6 : Gains de chaque issue (NYT ; WP ; Nixon), <span class="gr">α</span> = <span class="gr">β</span> = 0.98</p>
+<table style="width:100%">
+  <tr><th style="width:10%">Cas</th><th style="width:27%">NYT</th><th style="width:26%">WP</th><th>Nixon</th></tr>
+  <tr><td>Cas 1</td><td>290 − 300 × 0.98 = −4</td><td>280 − 300 × 0.98 = −14</td><td>200 × 0.98 × 0.98 + 25 × 0.98<br>+ 25 × 0.98 − 80 = 161.08</td></tr>
+  <tr><td>Cas 2</td><td>290 − 300 × 0.98 = −4</td><td>300</td><td>25 × 0.98 − 60 = −35.5</td></tr>
+  <tr><td>Cas 3</td><td>290 − 300 × 0.98 = −4</td><td>0</td><td>225 × 0.98 − 35 = 185.5</td></tr>
+  <tr><td>Cas 4</td><td>300</td><td>0</td><td>−25</td></tr>
+  <tr><td>Cas 5</td><td>0</td><td>280 − 300 × 0.98 = −14</td><td>225 × 0.98 − 45 = 175.5</td></tr>
+  <tr><td>Cas 6</td><td>0</td><td>300</td><td>−25</td></tr>
+  <tr><td>Cas 7</td><td>0</td><td>0</td><td>300</td></tr>
+</table></div>
+<div class="keep">
+<p class="cap">Tableau 7 : Étape 1 – Nixon face au WP, <span class="gr">α</span> = <span class="gr">β</span> = 0.98</p>
+<table>
+  <tr><th>Situation</th><th>Poursuivre</th><th>Ne pas poursuivre</th><th>Choix de Nixon</th></tr>
+  <tr><td>NYT poursuivi, le WP publie</td><td>161.08 (cas 1)</td><td>−35.5 (cas 2)</td><td>Poursuivre</td></tr>
+  <tr><td>NYT n'a pas publié, le WP publie</td><td>175.5 (cas 5)</td><td>−25 (cas 6)</td><td>Poursuivre</td></tr>
+</table></div>
+<div class="keep">
+<p class="cap">Tableau 8 : Étape 2 – le WP, <span class="gr">α</span> = <span class="gr">β</span> = 0.98</p>
+<table>
+  <tr><th>Situation</th><th>Publier</th><th>Ne pas publier</th><th>Choix du WP</th></tr>
+  <tr><td>NYT poursuivi</td><td>−14 (cas 1)</td><td>0 (cas 3)</td><td>Ne pas publier</td></tr>
+  <tr><td>NYT n'a pas publié</td><td>−14 (cas 5)</td><td>0 (cas 7)</td><td>Ne pas publier</td></tr>
+</table></div>
+<div class="keep">
+<p class="cap">Tableau 9 : Étape 3 – Nixon face au NYT, <span class="gr">α</span> = <span class="gr">β</span> = 0.98</p>
+<table>
+  <tr><th>Situation</th><th>Poursuivre</th><th>Ne pas poursuivre</th><th>Choix de Nixon</th></tr>
+  <tr><td>Le NYT publie</td><td>185.5 (cas 3)</td><td>−25 (cas 4)</td><td>Poursuivre</td></tr>
+</table></div>
+<div class="keep">
+<p class="cap">Tableau 10 : Étape 4 – le NYT, <span class="gr">α</span> = <span class="gr">β</span> = 0.98</p>
+<table>
+  <tr><th>Situation</th><th>Publier</th><th>Ne pas publier</th><th>Choix du NYT</th></tr>
+  <tr><td>Début du jeu</td><td>−4 (cas 3)</td><td>0 (cas 7)</td><td>Ne pas publier</td></tr>
+</table></div>
+<p style="margin-top:6pt">ENPS : NYT (ne pas publier) ; WP (ne pas publier, ne pas publier) ; Nixon (poursuivre, poursuivre, poursuivre).<br>Issue : cas 7, avec les gains (0 ; 0 ; 300).</p>
+</section>
+</body>
+</html>
